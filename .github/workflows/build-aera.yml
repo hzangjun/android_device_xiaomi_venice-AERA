@@ -71,15 +71,15 @@ jobs:
           sudo "$RUNNER_TEMP/gpu-file-check"
 
       - name: Verify deferred vendor ramdisk compression integration
-        run: python3 -B -m unittest discover -s tools/tests -p test_art_build_integration.py -v
+        run: python3 -B -m unittest discover -s tools/tests -p test_venice_build_integration.py -v
 
-      - name: Verify art WLAN MAC QMI byte order
+      - name: Verify venice WLAN MAC QMI byte order
         run: |
           cc -D_GNU_SOURCE -Wall -Wextra -Werror -Wno-unused-function \
             -Wno-sign-compare -Iwifi/qrtr/include wifi/tests/mac_test.c \
             wifi/qrtr/lib/qmi.c wifi/qrtr/lib/qrtr.c wifi/qrtr/lib/logging.c \
-            -o "$RUNNER_TEMP/aera-art-mac-test"
-          "$RUNNER_TEMP/aera-art-mac-test"
+            -o "$RUNNER_TEMP/aera-venice-mac-test"
+          "$RUNNER_TEMP/aera-venice-mac-test"
 
       - name: Restore Android compiler cache
         id: ccache-restore
@@ -204,7 +204,7 @@ jobs:
           g++ -std=c++17 -O1 -g -Wall -Wextra -Werror -fsanitize=address,undefined \
             vendor_boot_update/main.cpp $(pkg-config --cflags --libs jsoncpp openssl) \
             -o "$RUNNER_TEMP/aera-vendorboot-update-test"
-          ASAN_OPTIONS=quarantine_size_mb=16 python3 -B tools/tests/check_art_native_ota.py \
+          ASAN_OPTIONS=quarantine_size_mb=16 python3 -B tools/tests/check_venice_native_ota.py \
             "$RUNNER_TEMP/aera-vendorboot-update-test" "$AERA_ROOT/vendor/recovery/signature" "$RUNNER_TEMP/native-ota-tests.json"
 
       - name: Verify modem firmware short-file reads

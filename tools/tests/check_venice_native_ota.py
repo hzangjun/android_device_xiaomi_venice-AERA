@@ -11,7 +11,7 @@ import zipfile
 
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-import art_vendor_boot
+import venice_vendor_boot as art_vendor_boot
 from art_ota_metadata import sign
 
 
@@ -23,7 +23,7 @@ def main():
     args = parser.parse_args()
     repo = Path(__file__).resolve().parents[2]
     cases = []
-    with tempfile.TemporaryDirectory(prefix="aera-native-ota-") as work:
+    with tempfile.TemporaryDirectory(prefix="aera-venice-native-ota-") as work:
         root = Path(work)
         def compress(data):
             return subprocess.run(["lz4", "-l", "-c"], input=data, capture_output=True, check=True).stdout
@@ -107,19 +107,19 @@ def main():
         assert hashlib.sha256(source.read_bytes()).digest() == hashlib.sha256(current).digest()
         release = root / "release"
         release.mkdir()
-        (release / "AERA-art-aera-17.0-vendor_boot.img").write_bytes(current)
+        (release / "AERA-venice-venice-17.0-vendor_boot.img").write_bytes(current)
         properties = "ro.build.date.utc_aera=1796500000\n"
         (release / "recovery-build.properties").write_text(properties)
-        with zipfile.ZipFile(release / "AERA-art-aera-17.0-recovery.zip", "w") as package:
+        with zipfile.ZipFile(release / "AERA-venice-venice-17.0-recovery.zip", "w") as package:
             package.writestr("META-INF/debug/default.prop", properties)
         for script, parameters in [
             ("prepare_art_ota.py", [release, args.signing_directory]),
-            ("prepare_aera_catalog.py", [release, "art", "cvhhji/android_device_oneplus_art-AERA", "zaomi/android_device_oneplus_art-AERA", "AERA-test", repo / "RELEASE_NOTES.md"]),
-            ("prepare_aera_gitee_recovery_assets.py", [release, root / "mirror", "zaomi/android_device_oneplus_art-AERA", "cvhhji/android_device_oneplus_art-AERA", "AERA-test", "art"]),
+            ("prepare_aera_catalog.py", [release, "venice", "hzangjun/android_device_xiaomi_venice-AERA", "hzangjun/android_device_xiaomi_venice-AERA", "AERA-test", repo / "RELEASE_NOTES.md"]),
+            ("prepare_aera_gitee_recovery_assets.py", [release, root / "mirror", "hzangjun/android_device_xiaomi_venice-AERA", "hzangjun/android_device_xiaomi_venice-AERA", "AERA-test", "venice"]),
         ]:
             subprocess.run([sys.executable, "-B", str(repo / "tools" / script), *map(str, parameters)], check=True, capture_output=True)
         run("published payload signature contract", ["--verify", release / "recovery.cpio", release / "recovery.cpio.sig", "1796500000"], True)
-        entry = json.loads((release / "catalog.json").read_text())["devices"]["art"]
+        entry = json.loads((release / "catalog.json").read_text())["devices"]["venice"]
         assert entry["filename"] == "recovery.cpio" and entry["target_partition"] == "vendor_boot"
         assert entry["payload_type"] == "vendor_boot_recovery_cpio" and entry["fallback_url"].endswith("/recovery.cpio")
         joined = b"".join((root / "mirror" / part["url"].split("/")[-1].split("?")[0]).read_bytes() for part in entry["ota_parts"])

@@ -125,7 +125,9 @@ jobs:
 
           sed -i '\#<remove-project path="external/curl"#d' .repo/manifests/remove-minimal.xml
 
-          "$HOME/bin/repo" sync -c --force-sync --no-clone-bundle --no-tags -j"$(nproc)"
+          # runner 是 4 vCPU，但 repo sync 上瓶颈在网络而不是 CPU，多开几路明显更快
+          "$HOME/bin/repo" sync -c --force-sync --no-clone-bundle --no-tags -j16 \
+            || "$HOME/bin/repo" sync -c --force-sync --no-clone-bundle --no-tags -j16
           python3 - "$AERA_ROOT" "$GITHUB_WORKSPACE/tools/aera-upstream-lock.xml" <<'PY'
           from pathlib import Path
           import subprocess

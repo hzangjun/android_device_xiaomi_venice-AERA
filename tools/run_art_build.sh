@@ -2,9 +2,12 @@
 set -euo pipefail
 
 phase=${1:?Missing build phase}
+# graph 阶段主要是 Soong 建图，单线程足够；
+# native 阶段是真正编译：venice 首次构建 ccache 是冷的，-j1 在 155 分钟内跑不完，
+# 给 3 路并发（runner 4 vCPU + 12G swap，再多容易 OOM 被杀）。
 case "$phase" in
-    graph) duration=45m; targets=(--skip-ninja adbd curl bootctl vendorbootimage) ;;
-    native) duration=150m; targets=(adbd curl bootctl vendorbootimage) ;;
+    graph) duration=45m; jobs=1; targets=(--skip-ninja adbd curl bootctl vendorbootimage) ;;
+    native) duration=150m; jobs=${AERA_BUILD_JOBS:-3}; targets=(adbd curl bootctl vendorbootimage) ;;
     *) exit 2 ;;
 esac
 diagnostics="$RUNNER_TEMP/aera-build-diagnostics"
@@ -29,12 +32,13 @@ snapshot() {
 }
 
 snapshot | tee -a "$diagnostics/$phase-resources.log"
+export jobs
 timeout --signal=TERM --kill-after=30s "$duration" bash -c '
     set -eo pipefail
     cd "$AERA_ROOT"
     source build/envsetup.sh
     lunch twrp_venice-bp2a-eng
-    m -j1 "$@"
+    m -j"$jobs" "$@"
 ' aera-build "${targets[@]}" > >(tee "$diagnostics/$phase.log") 2>&1 &
 build_pid=$!
 while kill -0 "$build_pid" 2>/dev/null; do

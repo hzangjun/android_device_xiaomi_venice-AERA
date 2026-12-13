@@ -293,8 +293,8 @@ jobs:
           product_dir="$AERA_OUT/target/product/venice"
           release_dir="$RUNNER_TEMP/aera-venice-release"
           mkdir -p "$release_dir"
-          image_name="AERA-venice-venice-17.0-vendor_boot.img"
-          zip_name="AERA-venice-venice-17.0-recovery.zip"
+          image_name="AERA-venice-aera-17.0-vendor_boot.img"
+          zip_name="AERA-venice-aera-17.0-recovery.zip"
           python3 "$GITHUB_WORKSPACE/tools/venice_vendor_boot.py" pack \
             --components "$GITHUB_WORKSPACE/prebuilt/vendor_boot" \
             --built-vendor-boot "$product_dir/vendor_boot.img" \
@@ -302,7 +302,7 @@ jobs:
             --report "$release_dir/vendor-boot-verification.json"
           cp "$product_dir/recovery/root/prop.default" "$release_dir/recovery-build.properties"
           python3 "$GITHUB_WORKSPACE/tools/prepare_art_ota.py" "$release_dir" "$AERA_ROOT/vendor/recovery/signature"
-          source_zips=("$product_dir"/AERA-*-venice.zip)
+          source_zips=("$product_dir"/AERA-venice-aera-*.zip)
           test "${#source_zips[@]}" -eq 1
           test -f "${source_zips[0]}"
           package_dir="$RUNNER_TEMP/aera-venice-installer"
@@ -333,7 +333,7 @@ jobs:
         if: always() && steps.package.outcome == 'success'
         uses: actions/upload-artifact@v7
         with:
-          name: AERA-venice-17.0-${{ github.sha }}
+          name: AERA-venice-aera-17.0-${{ github.sha }}
           path: ${{ runner.temp }}/aera-venice-release/
           retention-days: 14
           compression-level: 0

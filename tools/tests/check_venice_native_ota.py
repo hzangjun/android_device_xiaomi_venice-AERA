@@ -107,10 +107,10 @@ def main():
         assert hashlib.sha256(source.read_bytes()).digest() == hashlib.sha256(current).digest()
         release = root / "release"
         release.mkdir()
-        (release / "AERA-venice-venice-17.0-vendor_boot.img").write_bytes(current)
+        (release / "AERA-venice-aera-17.0-vendor_boot.img").write_bytes(current)
         properties = "ro.build.date.utc_aera=1796500000\n"
         (release / "recovery-build.properties").write_text(properties)
-        with zipfile.ZipFile(release / "AERA-venice-venice-17.0-recovery.zip", "w") as package:
+        with zipfile.ZipFile(release / "AERA-venice-aera-17.0-recovery.zip", "w") as package:
             package.writestr("META-INF/debug/default.prop", properties)
         for script, parameters in [
             ("prepare_art_ota.py", [release, args.signing_directory]),

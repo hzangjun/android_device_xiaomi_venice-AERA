@@ -111,11 +111,11 @@ Json::Value Verify(const Bytes &payload, const std::string &sidecar, uint64_t ex
   std::string error;
   std::istringstream input(std::string(bytes.begin(), bytes.end()));
   Require(Json::parseFromStream(reader, input, &value, &error) && value.isObject(), "Invalid signed recovery metadata");
-  Require(value["schema"].isInt() && value["schema"].asInt() == 1 && value["device"].asString() == "art" &&
+  Require(value["schema"].isInt() && value["schema"].asInt() == 1 && value["device"].asString() == "venice" &&
           value["target_partition"].asString() == "vendor_boot" && value["fragment_name"].asString() == "recovery" &&
           value["fragment_type"].isInt() && value["fragment_type"].asInt() == 2 && value["encoding"].asString() == "lz4-cpio" &&
           value["build_time"].isUInt64() && value["size"].isUInt64() && value["sha256"].isString() &&
-          value["signature"].isString(), "Recovery metadata does not target art vendor_boot");
+          value["signature"].isString(), "Recovery metadata does not target the venice vendor_boot");
   const auto build = value["build_time"].asUInt64(), size = value["size"].asUInt64();
   const std::string hash = value["sha256"].asString(), encoded = value["signature"].asString();
   Require(build > 0 && (!expected_build || expected_build == build) && size > 4 && size < kPartitionSize &&
@@ -150,9 +150,9 @@ std::string Property(const char *name) {
 #endif
 }
 std::string Slot() {
-  Require(!getuid() && !geteuid() && Property("ro.bootmode") == "recovery", "Installation requires root art recovery");
+  Require(!getuid() && !geteuid() && Property("ro.bootmode") == "recovery", "Installation requires root venice recovery");
   const auto device = Property("ro.product.device");
-  Require(device == "art" || device == "OP64E1L1", "This recovery update only supports OnePlus 16 art");
+  Require(device == "venice" || device == "M261DB", "This recovery update only supports Xiaomi 18 venice");
   return BootedSlot(Property("ro.boot.slot_suffix"), Property("ro.boot.slot"));
 }
 std::string Node(const std::string &slot) {

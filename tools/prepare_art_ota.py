@@ -2,7 +2,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
-import art_vendor_boot
+import venice_vendor_boot as art_vendor_boot
 from art_ota_metadata import sign
 
 
@@ -11,7 +11,10 @@ def main():
     parser.add_argument("directory", type=Path)
     parser.add_argument("signing_directory", type=Path)
     args = parser.parse_args()
-    image = args.directory / "AERA-art-aera-17.0-vendor_boot.img"
+    images = sorted(args.directory.glob("AERA-*-vendor_boot.img"))
+    if len(images) != 1:
+        raise ValueError("Expected exactly one AERA vendor_boot image")
+    image = images[0]
     parsed = art_vendor_boot.parse(image.read_bytes())
     fragments = [entry for entry in parsed["fragments"] if entry["type"] == 2 and entry["name"] == "recovery"]
     if len(fragments) != 1:
@@ -21,7 +24,7 @@ def main():
                       if "=" in line and not line.startswith("#"))
     build = int(properties.get("ro.build.date.utc_aera", properties.get("ro.build.date.utc", "0")))
     if build <= 0 or len(payload) >= art_vendor_boot.PARTITION_SIZE:
-        raise ValueError("The art recovery payload identity is missing")
+        raise ValueError("The recovery payload identity is missing")
     metadata = sign(payload, build, args.signing_directory)
     for name, data in (("recovery.cpio", payload),
                        ("recovery.cpio.sig", (json.dumps(metadata, indent=2) + "\n").encode())):

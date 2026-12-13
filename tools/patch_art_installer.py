@@ -5,15 +5,15 @@ import sys
 
 def patch(source):
     text = source.read_text(encoding="utf-8")
-    if not re.search(r'^TARGET_DEVICE="art"$', text, re.MULTILINE):
-        raise ValueError("Refusing an installer that does not target art")
+    if not re.search(r'^TARGET_DEVICE="(art|venice)"$', text, re.MULTILINE):
+        raise ValueError("Refusing an installer that targets neither art nor venice")
     match = re.search(r'^AB_Install_Recovery\(\) \{\n.*?^\}', text, re.MULTILINE | re.DOTALL)
     if match is None:
         raise ValueError("Vendor boot installer function changed")
     begin, end = match.span()
     replacement = '''AB_Install_Recovery() {
 \tcd "$EX_DIR" || abort "Cannot access the extracted AERA package."
-\t[ "$AERA_VENDOR_BOOT_RECOVERY" = 1 ] || abort "This art package requires vendor_boot."
+\t[ "$AERA_VENDOR_BOOT_RECOVERY" = 1 ] || abort "This package requires vendor_boot recovery."
 \t[ -f recovery.cpio ] && [ -f recovery.cpio.sig ] || abort "The signed recovery.cpio payload is missing."
 \thelper="$EX_DIR/META-INF/com/google/android/aera-vendorboot-update"
 \t[ -f "$helper" ] || abort "The native vendor_boot updater is missing."

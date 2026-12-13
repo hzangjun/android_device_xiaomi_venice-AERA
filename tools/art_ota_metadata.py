@@ -23,6 +23,6 @@ def sign(payload, build, signing_directory):
         raise ValueError("The AERA OTA signing identity does not match")
     digest = hashlib.sha256(payload).hexdigest()
     signature = key.sign(canonical(build, len(payload), digest), padding.PKCS1v15(), hashes.SHA256())
-    return {"schema": 1, "device": "art", "target_partition": "vendor_boot", "fragment_name": "recovery",
+    return {"schema": 1, "device": "venice", "target_partition": "vendor_boot", "fragment_name": "recovery",
             "fragment_type": 2, "encoding": "lz4-cpio", "build_time": build, "size": len(payload),
             "sha256": digest, "signature": signature.hex()}

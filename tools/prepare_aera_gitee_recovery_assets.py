@@ -55,15 +55,16 @@ def main() -> None:
     if len(sys.argv) not in (6, 7):
         raise SystemExit(
             f"Usage: {sys.argv[0]} <release-dir> <gitee-asset-dir> "
-            "<gitee-repository> <github-repository> <release-tag> [infiniti|art]"
+            "<gitee-repository> <github-repository> <release-tag> [infiniti|art|venice]"
         )
 
     release_dir, asset_dir = Path(sys.argv[1]), Path(sys.argv[2])
     gitee_repository, github_repository, release_tag = sys.argv[3:6]
     device = sys.argv[6] if len(sys.argv) == 7 else "infiniti"
-    if device not in ("infiniti", "art"):
+    if device not in ("infiniti", "art", "venice"):
         raise SystemExit("Unsupported AERA mirror device")
-    image_name = f"AERA-{device}-aera-17.0-" + ("vendor_boot.img" if device == "art" else "recovery.img")
+    vendor_boot_carrier = device in ("art", "venice")
+    image_name = f"AERA-{device}-aera-17.0-" + ("vendor_boot.img" if vendor_boot_carrier else "recovery.img")
     package_name = f"AERA-{device}-aera-17.0-recovery.zip"
     if not REPOSITORY_RE.fullmatch(gitee_repository):
         raise SystemExit(f"Invalid Gitee repository: {gitee_repository!r}")
@@ -81,9 +82,9 @@ def main() -> None:
     clear_output_directory(asset_dir)
     image_parts = split_file(image_path, asset_dir)
     package_parts = split_file(package_path, asset_dir)
-    payload_path = release_dir / "recovery.cpio" if device == "art" else package_path
-    payload_parts = split_file(payload_path, asset_dir) if device == "art" else package_parts
-    if device == "art":
+    payload_path = release_dir / "recovery.cpio" if vendor_boot_carrier else package_path
+    payload_parts = split_file(payload_path, asset_dir) if vendor_boot_carrier else package_parts
+    if vendor_boot_carrier:
         shutil.copy2(release_dir / "recovery.cpio.sig", asset_dir / "recovery.cpio.sig")
     gitee_base = (
         f"https://gitee.com/{gitee_repository}/raw/aera-recovery-assets/"

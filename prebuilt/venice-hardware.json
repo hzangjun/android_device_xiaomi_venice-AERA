@@ -1,0 +1,1994 @@
+{
+  "device": "venice",
+  "model": "M261DB",
+  "source": "本机 /odm/bin/hw、/vendor/bin/hw、/vendor/lib64、/odm/lib64 现场取件",
+  "archive": "venice-hardware.tar",
+  "archive_sha256": "a3aa172e38ebd2468d0749caf73d697223b86178764018d267a6460973b54bdf",
+  "files": [
+    {
+      "path": "vendor/art-abi/bin/audioadsprpcd",
+      "bytes": 51416,
+      "sha256": "2a7676325796cb4c694c9ebd31e737ee5addb9b289493d6785c88d6044517fdd",
+      "needed": [
+        "liblog.so",
+        "libcutils.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/bin/boot",
+      "bytes": 86392,
+      "sha256": "8f17832569c0b2cb2afbedbdc707ae1e8a47dc28fb1d920ebec6e9fbce8407ed",
+      "needed": [
+        "liblog.so",
+        "libboot_control_qti.so",
+        "libbase.so",
+        "libbinder_ndk.so",
+        "android.hardware.boot-V1-ndk.so",
+        "libgpt_utils.so",
+        "libutils.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/bin/charger",
+      "bytes": 448968,
+      "sha256": "f17a1650f5c6019e172cd218d79e6918d47165eb963e6512980cd12c4365ddd0",
+      "needed": [
+        "libpng.so",
+        "libbase.so",
+        "libbinder_ndk.so",
+        "libcutils.so",
+        "liblog.so",
+        "libutils.so",
+        "android.hardware.health-V5-ndk.so",
+        "libhidlbase.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/bin/dspservice",
+      "bytes": 68944,
+      "sha256": "8e81032bd5f54dd3596a66455a78857e8754d77b08845867ab991b2dc83e963e",
+      "needed": [
+        "libhardware.so",
+        "libutils.so",
+        "libcutils.so",
+        "liblog.so",
+        "libavservices_minijail.so",
+        "vendor.qti.hardware.dsp-V1-ndk.so",
+        "libbinder_ndk.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/bin/fingerprint",
+      "bytes": 220784,
+      "sha256": "9cd6f97a15636d96c6315e750f062d1cfdd90a0f94199332ac1bae8b44876a48",
+      "needed": [
+        "libmisight.so",
+        "libcutils.so",
+        "liblog.so",
+        "libhidlbase.so",
+        "libhardware.so",
+        "libutils.so",
+        "libbase.so",
+        "libvndksupport.so",
+        "libbinder.so",
+        "libbinder_ndk.so",
+        "android.hardware.biometrics.fingerprint-V4-ndk.so",
+        "android.hardware.biometrics.common-V4-ndk.so",
+        "android.hardware.biometrics.common.thread.so",
+        "android.hardware.biometrics.common.util.so",
+        "vendor.xiaomi.hardware.fingerprintextension-V1-ndk.so",
+        "vendor.qti.hardware.fingerprint-V1-ndk.so",
+        "vendor.xiaomi.hardware.fx.tunnel-V1-ndk.so",
+        "vendor.xiaomi.hw.touchfeature-V1-ndk.so",
+        "libstagefright_foundation.so",
+        "android.frameworks.sensorservice-V1-ndk.so",
+        "com.fingerprints.fpc.extension-V1-ndk.so",
+        "libteecli.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/bin/gatekeeper",
+      "bytes": 258912,
+      "sha256": "d5a38c5ead8c1aec4207883c49a4fe9bf5c93a25219bf787f04d011efbcbc956",
+      "needed": [
+        "libbinder_ndk.so",
+        "liblog.so",
+        "libc.so",
+        "libminkdescriptor.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/bin/graphics-allocator",
+      "bytes": 103168,
+      "sha256": "9305038054abb0c17644ef2a356b27dc9011c04df28781444dd34c2497bc7350",
+      "needed": [
+        "liblog.so",
+        "libcutils.so",
+        "libutils.so",
+        "libbinder.so",
+        "libbinder_ndk.so",
+        "libhidlbase.so",
+        "libgrallocutils.so",
+        "libmapperutils.so",
+        "libgralloccore.so",
+        "libgralloctypes.so",
+        "vendor.qti.hardware.display.mapper@3.0.so",
+        "vendor.qti.hardware.display.mapper@4.0.so",
+        "android.hardware.graphics.mapper@4.0.so",
+        "android.hardware.graphics.mapper@3.0.so",
+        "android.hardware.graphics.mapper@2.1.so",
+        "vendor.qti.hardware.display.mapperextensions@1.0.so",
+        "vendor.qti.hardware.display.mapperextensions@1.1.so",
+        "libdmabufheap.so",
+        "vendor.qti.hardware.display.mapperextensions@1.2.so",
+        "vendor.qti.hardware.display.mapperextensions@1.3.so",
+        "android.hardware.graphics.allocator-V2-ndk.so",
+        "libjsoncpp.so",
+        "libgralloc.qti.so",
+        "libutilscallstack.so",
+        "libvndksupport.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/bin/health",
+      "bytes": 448968,
+      "sha256": "f17a1650f5c6019e172cd218d79e6918d47165eb963e6512980cd12c4365ddd0",
+      "needed": [
+        "libpng.so",
+        "libbase.so",
+        "libbinder_ndk.so",
+        "libcutils.so",
+        "liblog.so",
+        "libutils.so",
+        "android.hardware.health-V5-ndk.so",
+        "libhidlbase.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/bin/keymint",
+      "bytes": 1864392,
+      "sha256": "8ca574dc5de49411cb84f6c4d0392462dae1f12110876300f08c3df58915d628",
+      "needed": [
+        "libbinder_ndk.so",
+        "liblog.so",
+        "libc.so",
+        "libminkdescriptor.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/bin/nfc",
+      "bytes": 86472,
+      "sha256": "8e387ff04f489762dbb953e405a029cfcfee2cf7e912599e1a1a5f13eb8c7f68",
+      "needed": [
+        "libbase.so",
+        "libcutils.so",
+        "liblog.so",
+        "libutils.so",
+        "libbinder_ndk.so",
+        "nfc_nci.st21nfc.st.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/bin/pd-mapper",
+      "bytes": 52752,
+      "sha256": "5f9fd55913c035641823cd86ec6a6050d0757cd6e38749e755bbf685dce0fafe",
+      "needed": [
+        "libcutils.so",
+        "libutils.so",
+        "liblog.so",
+        "libjson.so",
+        "libqmi_cci.so",
+        "libqmi_common_so.so",
+        "libqmi_encdec.so",
+        "libqmi_csi.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/bin/secure-element",
+      "bytes": 85816,
+      "sha256": "ad4441fd0de16eafd0bbad0c0dd1b8c1839cf313488c0862195ef74d389fb6e0",
+      "needed": [
+        "libQSEEComAPI.so",
+        "libEseUtils.so",
+        "libGPQeSE.so",
+        "libbase.so",
+        "libcutils.so",
+        "liblog.so",
+        "libutils.so",
+        "libbinder_ndk.so",
+        "android.hardware.secure_element-V1-ndk.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/bin/strongbox",
+      "bytes": 52400,
+      "sha256": "c8410f0cc35b6b5075081d7fe06b762cb8fa0d5fab49d2a7fda6ee93c275fa00",
+      "needed": [
+        "android.hardware.security.keymint-V4-ndk.so",
+        "android.hardware.security.rkp-V3-ndk.so",
+        "android.hardware.security.sharedsecret-V1-ndk.so",
+        "lib_android_keymaster_keymint_utils_V4.so",
+        "libbase.so",
+        "libbinder_ndk.so",
+        "libcppbor_external.so",
+        "libcrypto.so",
+        "libkeymaster_portable.so",
+        "libjc_keymint-thales.so",
+        "libjc_keymint_transport-thales.so",
+        "liblog.so",
+        "libutils.so",
+        "android.se.omapi-V1-ndk.so",
+        "android.hardware.secure_element-V1-ndk.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/bin/supplicant",
+      "bytes": 4155576,
+      "sha256": "844096a89aa30724ff5d6babf276bc74b335d35e6d3224d5065afdea7724be23",
+      "needed": [
+        "vendor.qti.hardware.wifi.supplicant-V1-ndk.so",
+        "libc.so",
+        "libcrypto.so",
+        "libcutils.so",
+        "libkeystore-engine-wifi-hidl.so",
+        "liblog.so",
+        "libnl.so",
+        "libssl.so",
+        "libcert_parse.wpa_s.so",
+        "android.hardware.wifi.supplicant-V5-ndk.so",
+        "android.system.keystore2-V1-ndk.so",
+        "vendor.xiaomi.hardware.wifi.supplicant-V1-ndk.so",
+        "libbase.so",
+        "libbinder_ndk.so",
+        "libutils.so",
+        "libc++.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/bin/vibrator",
+      "bytes": 404104,
+      "sha256": "0dff6beff6d0818855e3d31e433071b0fb09c0ee7efea9117a52210032902f32",
+      "needed": [
+        "libcutils.so",
+        "libutils.so",
+        "libbase.so",
+        "liblog.so",
+        "libbinder_ndk.so",
+        "libtinyalsa.so",
+        "android.hardware.vibrator-V2-ndk.so",
+        "vendor.hardware.vibratorfeature.IVibratorExt-V1-ndk.so",
+        "vendor.hardware.vibratorCL.impl.so",
+        "libhidlbase.so",
+        "libxml2.so",
+        "libmisight.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/bin/weaver",
+      "bytes": 52736,
+      "sha256": "a0faf09f0d058e3960cea8003cb0b269c1addda39eb13d77274a2146de326777",
+      "needed": [
+        "android.hardware.weaver-V2-ndk.so",
+        "ese_weaver_thales.so",
+        "libbase.so",
+        "liblog.so",
+        "libbinder_ndk.so",
+        "vendor.xiaomi.hardware.miauthsecretd-V1-ndk.so",
+        "libcutils.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/android.frameworks.sensorservice-V1-ndk.so",
+      "bytes": 102120,
+      "sha256": "81cb209fb8a217c844464a590ba3f54f88ce6bf645408252fca885d14434e74c",
+      "needed": [
+        "libbinder_ndk.so",
+        "android.hardware.sensors-V3-ndk.so",
+        "android.hardware.common-V2-ndk.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/android.hardware.biometrics.common-V4-ndk.so",
+      "bytes": 86312,
+      "sha256": "3c08a6f549ef551c118792791f6f50bf027c528198803f723d1b1bdb721b29bf",
+      "needed": [
+        "libbinder_ndk.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/android.hardware.biometrics.common.thread.so",
+      "bytes": 52112,
+      "sha256": "20eb5523aebad76587f27f27a32bcc1e64716ee09492aac3f6551e50522bae50",
+      "needed": [
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/android.hardware.biometrics.common.util.so",
+      "bytes": 52216,
+      "sha256": "03c7844828fe7b4c47e37fd18d201604d86049c53d8e02c08b9970d04f249005",
+      "needed": [
+        "libbase.so",
+        "libbinder_ndk.so",
+        "android.hardware.biometrics.common-V4-ndk.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/android.hardware.biometrics.fingerprint-V4-ndk.so",
+      "bytes": 169024,
+      "sha256": "103543758999f1c460f7afcf2e8eecf092656c4d8179a23773ad165c25e632e6",
+      "needed": [
+        "libbinder_ndk.so",
+        "android.hardware.biometrics.common-V4-ndk.so",
+        "android.hardware.keymaster-V4-ndk.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/android.hardware.boot-V1-ndk.so",
+      "bytes": 85576,
+      "sha256": "90e3d4f54b38a1a868b510bf4f20aa1b25a8fb71d1f05fd6106554a63b7313b6",
+      "needed": [
+        "libbinder_ndk.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/android.hardware.common-V2-ndk.so",
+      "bytes": 52328,
+      "sha256": "16fe6f2b5794c17924e89db7f99bfeb11025c979a9aa13866f1d27e0d51c51f7",
+      "needed": [
+        "libbinder_ndk.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/android.hardware.common.fmq-V1-ndk.so",
+      "bytes": 51832,
+      "sha256": "79881bb29fee9ad00dc76877f271f3d6bd5943cb59a386d221c52155e463e00f",
+      "needed": [
+        "libbinder_ndk.so",
+        "android.hardware.common-V2-ndk.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/android.hardware.graphics.allocator-V2-ndk.so",
+      "bytes": 86136,
+      "sha256": "6da011b13ef84c9f37117c4f3c5de1ccb72ffd127fd0277388d2d91ba090aadf",
+      "needed": [
+        "libbinder_ndk.so",
+        "android.hardware.common-V2-ndk.so",
+        "android.hardware.graphics.common-V7-ndk.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/android.hardware.graphics.common-V7-ndk.so",
+      "bytes": 52584,
+      "sha256": "7c74b846faa1f70e3f46b298e8243c5c71770767e12ac4c215b494acdc1728dd",
+      "needed": [
+        "libbinder_ndk.so",
+        "android.hardware.common-V2-ndk.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/android.hardware.graphics.common@1.0.so",
+      "bytes": 35416,
+      "sha256": "846498c37cd9633ef3cbd752495ba9ab1adcf93ebc7ef9ad740ff7d114a9129f",
+      "needed": [
+        "libhidlbase.so",
+        "liblog.so",
+        "libutils.so",
+        "libcutils.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/android.hardware.graphics.common@1.1.so",
+      "bytes": 35432,
+      "sha256": "d17eba623f06280a14a0a8971ea2dd624a44c574d485a9ee793cabea2458a9b1",
+      "needed": [
+        "android.hardware.graphics.common@1.0.so",
+        "libhidlbase.so",
+        "liblog.so",
+        "libutils.so",
+        "libcutils.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/android.hardware.graphics.common@1.2.so",
+      "bytes": 51840,
+      "sha256": "1b3f407661d3498b453a3152b230ee0dfe9b8c59a2c168dbad12b5ab9559ffbc",
+      "needed": [
+        "android.hardware.graphics.common@1.0.so",
+        "android.hardware.graphics.common@1.1.so",
+        "libhidlbase.so",
+        "liblog.so",
+        "libutils.so",
+        "libcutils.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/android.hardware.graphics.mapper@2.0.so",
+      "bytes": 136576,
+      "sha256": "b96f2ad8ede90df86dabcda5731afac51c04c8f0d4e41c42bab5f136b784e2e9",
+      "needed": [
+        "android.hardware.graphics.common@1.0.so",
+        "libhidlbase.so",
+        "liblog.so",
+        "libutils.so",
+        "libcutils.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/android.hardware.graphics.mapper@2.1.so",
+      "bytes": 136568,
+      "sha256": "94d7dac1123a8852686b238f6e309370fbe38f30229f2119063b39583f39b309",
+      "needed": [
+        "android.hardware.graphics.common@1.0.so",
+        "android.hardware.graphics.common@1.1.so",
+        "android.hardware.graphics.mapper@2.0.so",
+        "libhidlbase.so",
+        "liblog.so",
+        "libutils.so",
+        "libcutils.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/android.hardware.graphics.mapper@3.0.so",
+      "bytes": 136920,
+      "sha256": "fc6fac369f134d2a0846ee90ff5de13e5e220df30eca421af446abb3d7ef6e20",
+      "needed": [
+        "android.hardware.graphics.common@1.0.so",
+        "android.hardware.graphics.common@1.1.so",
+        "android.hardware.graphics.common@1.2.so",
+        "libhidlbase.so",
+        "liblog.so",
+        "libutils.so",
+        "libcutils.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/android.hardware.graphics.mapper@4.0.so",
+      "bytes": 170920,
+      "sha256": "6ffcdb4adfc5cb2eca32c96609c3bf009134f25076669b960a213b0e62554330",
+      "needed": [
+        "android.hardware.graphics.common@1.0.so",
+        "android.hardware.graphics.common@1.1.so",
+        "android.hardware.graphics.common@1.2.so",
+        "libhidlbase.so",
+        "liblog.so",
+        "libutils.so",
+        "libcutils.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/android.hardware.health-V5-ndk.so",
+      "bytes": 119408,
+      "sha256": "8271a9791ac7069f6789d20ebdb962c4e27dffb417c3e40b57a9b99ab75f84c5",
+      "needed": [
+        "libbinder_ndk.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/android.hardware.keymaster-V4-ndk.so",
+      "bytes": 52080,
+      "sha256": "b19ee8a9dec6c39099e1c60985d9d42332294c87fcc83ce4f521d32734ac3a1d",
+      "needed": [
+        "libbinder_ndk.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/android.hardware.secure_element-V1-ndk.so",
+      "bytes": 85936,
+      "sha256": "2f6f61d53da833271e21b05fb4ea9c82e4074140a9a7d775ad1e91c5b251e638",
+      "needed": [
+        "libbinder_ndk.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/android.hardware.secure_element@1.0.so",
+      "bytes": 186776,
+      "sha256": "a1b99502fe4c706d391bda625765f9963bd2ffce2fde4d5412e400772e0da107",
+      "needed": [
+        "libhidlbase.so",
+        "liblog.so",
+        "libutils.so",
+        "libcutils.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/android.hardware.security.keymint-V1-ndk.so",
+      "bytes": 137696,
+      "sha256": "ef34b17b44aa568c2cca513748e5c8effe492c86d9019d3b9cd41191986402d5",
+      "needed": [
+        "libbinder_ndk.so",
+        "android.hardware.security.secureclock-V1-ndk.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/android.hardware.security.keymint-V4-ndk.so",
+      "bytes": 137744,
+      "sha256": "c3916bcea37972982ad62a41b6022f092e5abf0ba2e1e1dc1757cd64d4bf7ee7",
+      "needed": [
+        "libbinder_ndk.so",
+        "android.hardware.security.secureclock-V1-ndk.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/android.hardware.security.rkp-V3-ndk.so",
+      "bytes": 86144,
+      "sha256": "c6f5f3fab19312604f4b45b2a7be715a5531f61376cdeb2983aa14a62801e14f",
+      "needed": [
+        "libbinder_ndk.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/android.hardware.security.secureclock-V1-ndk.so",
+      "bytes": 85696,
+      "sha256": "6e0cdde5b6a1e7c7ea417d4649220db02278f8e7eb5c3bd83910da1942cadbc1",
+      "needed": [
+        "libbinder_ndk.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/android.hardware.security.sharedsecret-V1-ndk.so",
+      "bytes": 85864,
+      "sha256": "b9da0f1b342e4583bb232ce9d50f483791ad85a1757ef814d27cbf5e34d24aeb",
+      "needed": [
+        "libbinder_ndk.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/android.hardware.sensors-V3-ndk.so",
+      "bytes": 135856,
+      "sha256": "d1eafb5d0764b08c9ee50dfe2581a0006b2e13f3584ac59c6c6f7007dc0bb9c3",
+      "needed": [
+        "libbinder_ndk.so",
+        "android.hardware.common-V2-ndk.so",
+        "android.hardware.common.fmq-V1-ndk.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/android.hardware.vibrator-V2-ndk.so",
+      "bytes": 135664,
+      "sha256": "65b516f2ab4536e0291899c293132b2b5b9dca19590846834acfc1578beb003e",
+      "needed": [
+        "libbinder_ndk.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/android.hardware.weaver-V2-ndk.so",
+      "bytes": 85696,
+      "sha256": "a451cbd36071dab4d53adef7a23d80bb5a216b4d8f0331e938abe81e7fabcc8c",
+      "needed": [
+        "libbinder_ndk.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/android.hardware.wifi.common-V2-ndk.so",
+      "bytes": 51920,
+      "sha256": "18c1635afcf331a6fad3ed832dc9d07ce876a6aff2b328c864a595053b57c719",
+      "needed": [
+        "libbinder_ndk.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/android.hardware.wifi.supplicant-V5-ndk.so",
+      "bytes": 665272,
+      "sha256": "d5685e551a90ab747eb9a2d385e218be68b2486b8cebb0ec8dc3692debfbbe7d",
+      "needed": [
+        "libbinder_ndk.so",
+        "android.hardware.wifi.common-V2-ndk.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/android.se.omapi-V1-ndk.so",
+      "bytes": 118592,
+      "sha256": "a0f1de13f3ec431786d7c226b076b300e23e9ab48a792a6198181303bc3d8961",
+      "needed": [
+        "libbinder_ndk.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/android.system.keystore2-V1-ndk.so",
+      "bytes": 119464,
+      "sha256": "03ec035b9e8b63bae7f797203f56e1440415380dfb1a692709534a1613c3b8d3",
+      "needed": [
+        "libbinder_ndk.so",
+        "android.hardware.security.keymint-V1-ndk.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/android.system.suspend-V1-ndk.so",
+      "bytes": 68928,
+      "sha256": "f581cab2f08cce73d50ec8f7673c0b4ff83049e09b2d3c99772cbad3ac933105",
+      "needed": [
+        "libbinder_ndk.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/com.fingerprints.fpc.extension-V1-ndk.so",
+      "bytes": 68952,
+      "sha256": "3a9b454642f0943c431cc421d0b402710ddd85376c9489711eff34eb9f923513",
+      "needed": [
+        "libbinder_ndk.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/ese_weaver_thales.so",
+      "bytes": 84904,
+      "sha256": "f1e93389a3dbc1636820a62f28eb299569edb791318b94e0bdb3eab79cd7d40e",
+      "needed": [
+        "android.se.omapi-V1-ndk.so",
+        "android.hardware.secure_element-V1-ndk.so",
+        "libcutils.so",
+        "libjc_weaver_transport.so",
+        "libhardware.so",
+        "libhidlbase.so",
+        "libutils.so",
+        "liblog.so",
+        "libbinder_ndk.so",
+        "libbase.so",
+        "libmisight.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/libEseUtils.so",
+      "bytes": 35488,
+      "sha256": "1e537136ed32fe0e50d69b466246c0e0ea1f7ac7e04dd3f28b46861aff0f5d7a",
+      "needed": [
+        "liblog.so",
+        "libutils.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/libGPMTEEC_vendor.so",
+      "bytes": 85528,
+      "sha256": "e3a58e78f3d86f1b58011476a73fccd9e2c51e7073f4c575eb61a41f0cd7f4cd",
+      "needed": [
+        "libc.so",
+        "liblog.so",
+        "libminkdescriptor.so",
+        "libdmabufheap.so",
+        "libc++.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/libGPQeSE.so",
+      "bytes": 119088,
+      "sha256": "34938ceed549563aee079abc6d2f4165edcab9ce244e4aed50648b1185fe55f6",
+      "needed": [
+        "libhidlbase.so",
+        "libutils.so",
+        "liblog.so",
+        "libhardware.so",
+        "libbase.so",
+        "libcutils.so",
+        "libhwbinder.so",
+        "libcrypto.so",
+        "vendor.xiaomi.hardware.aidl.mtdservice-V1-ndk.so",
+        "android.hardware.secure_element@1.0.so",
+        "libGPTEE_vendor.so",
+        "libQSEEComAPI.so",
+        "libEseUtils.so",
+        "libbinder_ndk.so",
+        "libmisight.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/libGPTEE_vendor.so",
+      "bytes": 52096,
+      "sha256": "43cefc32925e94e6994838acf111c705983834b59c8100f441d3640284bf42f9",
+      "needed": [
+        "libc.so",
+        "libutils.so",
+        "liblog.so",
+        "libGPMTEEC_vendor.so",
+        "libc++.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/libQSEEComAPI.so",
+      "bytes": 35832,
+      "sha256": "4a10a41abc0ca8cf836488c2325c4f4deba2a0ca29c4c0770037d65499ecee68",
+      "needed": [
+        "libQSEEComAPI_compat.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/libQSEEComAPI_compat.so",
+      "bytes": 69320,
+      "sha256": "d69fba6fdb63dd9dc3f8f207c87cc99a1cd90eb5c7ed9661057583094a5cd5b0",
+      "needed": [
+        "liblog.so",
+        "libutils.so",
+        "libdmabufheap.so",
+        "libqcbor.so",
+        "libminkdescriptor.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/lib_android_keymaster_keymint_utils_V4.so",
+      "bytes": 37480,
+      "sha256": "3b76056d3863dd2750e7135e7d88fcbf0bfe54600a70cf1d5c40faef046155dc",
+      "needed": [
+        "android.hardware.security.keymint-V4-ndk.so",
+        "libbase.so",
+        "libhardware.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/libaconfig_storage_read_api_cc.so",
+      "bytes": 190864,
+      "sha256": "e3520e8c7bd8b0caae311cc40fc654428e1251898e2334b073b6559db9b84e51",
+      "needed": [
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/libavservices_minijail.so",
+      "bytes": 36384,
+      "sha256": "403b951b86d9b36c7aa1afb96b444186bf965c45587bce1c4b1c5b098ff571a0",
+      "needed": [
+        "libbase.so",
+        "libminijail.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/libbase.so",
+      "bytes": 218592,
+      "sha256": "2bb00c6e08a7b871f348d62676b398249da8b968b6c9c7f453ec2f6d1ad6155c",
+      "needed": [
+        "liblog.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/libbinder.so",
+      "bytes": 917192,
+      "sha256": "855086d7eb6eb437b4ac1a85dcc64dac5ec41f578e0cca41fcf9084900832ec9",
+      "needed": [
+        "libcutils.so",
+        "liblog.so",
+        "libutils.so",
+        "libapexsupport.so",
+        "libvndksupport.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/libboot_control_qti.so",
+      "bytes": 221624,
+      "sha256": "42960bb3c13f0e38776becbe9dbe0b4125a6a7d8da2a83db9ed1ab8d8f3e951b",
+      "needed": [
+        "libgpt_utils.so",
+        "libbase.so",
+        "libcutils.so",
+        "libutils.so",
+        "liblog.so",
+        "libz.so",
+        "android.hardware.boot-V1-ndk.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/libc++.so",
+      "bytes": 1152760,
+      "sha256": "cb118e98c74d3454858921123b9b51ba13df9cad7dfa141dd892c453661a4d78",
+      "needed": [
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/libcert_parse.wpa_s.so",
+      "bytes": 202824,
+      "sha256": "4405a96fc826f132638f0778c2b75f4150f7be263409a7fa89612f94553856bf",
+      "needed": [
+        "liblog.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/libcppbor.so",
+      "bytes": 103328,
+      "sha256": "1ea9279eca41a28127a7b310de3219942876d40656d039eafc7d510cc7e51cb5",
+      "needed": [
+        "libbase.so",
+        "libcrypto.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/libcppbor_external.so",
+      "bytes": 103328,
+      "sha256": "679eab8fdd324c4449b42bf420c64dcf24c5318fb8939a3a1e8bc9087493a341",
+      "needed": [
+        "libbase.so",
+        "libcrypto.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/libcppcose_rkp.so",
+      "bytes": 119176,
+      "sha256": "33e97b89cf367cd9bc686f2fa9cb05e1938c0404932c96cea9005e79c0f61dc3",
+      "needed": [
+        "libcppbor.so",
+        "libcrypto.so",
+        "liblog.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/libcrypto.so",
+      "bytes": 1782088,
+      "sha256": "6d48af889919bee80fe560d70dc9c11ae79fcadd2d70e9458cbdd9ed75924a78",
+      "needed": [
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/libcutils.so",
+      "bytes": 118400,
+      "sha256": "b0ef6a72596da79950ee89367313ded79dd5c5d54daeb4c2bf1d7fce818add74",
+      "needed": [
+        "liblog.so",
+        "libbase.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/libdmabufheap.so",
+      "bytes": 102104,
+      "sha256": "4d7ab2cf67b18ccf483a0a605add8da4c16c3438b1ded7e2a46a243f2bbda337",
+      "needed": [
+        "liblog.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/libfdwrapper_vendor.so",
+      "bytes": 51704,
+      "sha256": "d4f3597baf23015fe143519a80d95242a1e50b9ab1879f1577b92a933097602d",
+      "needed": [
+        "liblog.so",
+        "libutils.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/libgpt_utils.so",
+      "bytes": 120336,
+      "sha256": "6f46249329095a73af8b2160f91dbef6d2be6fbf0ba1f5fcf6950ab2f5e0d090",
+      "needed": [
+        "libcutils.so",
+        "liblog.so",
+        "libz.so",
+        "libutils.so",
+        "libbase.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/libgralloc.qti.so",
+      "bytes": 69064,
+      "sha256": "8ba8d1fae60be40459b8dbb4c1beeb172b9affce154f0f9e80ce6a88d110f965",
+      "needed": [
+        "liblog.so",
+        "libcutils.so",
+        "libutils.so",
+        "libgralloctypes.so",
+        "libhidlbase.so",
+        "libhardware.so",
+        "android.hardware.graphics.mapper@4.0.so",
+        "libvndksupport.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/libgralloccore.so",
+      "bytes": 152072,
+      "sha256": "fa18375eba0a8b33dfed26f6a367c3f24f921f10b8f98dcb0106c37d7e3d2ec0",
+      "needed": [
+        "liblog.so",
+        "libcutils.so",
+        "libutils.so",
+        "libgrallocutils.so",
+        "libgralloctypes.so",
+        "libgralloc.qti.so",
+        "libhidlbase.so",
+        "libion.so",
+        "libdmabufheap.so",
+        "libvmmem.so",
+        "android.hardware.graphics.mapper@2.1.so",
+        "android.hardware.graphics.mapper@3.0.so",
+        "android.hardware.graphics.mapper@4.0.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/libgralloctypes.so",
+      "bytes": 101680,
+      "sha256": "d8ec1653965f1d139abf22bf841df7e6f9067264c5a35f6158dd4ffd1223c45a",
+      "needed": [
+        "android.hardware.graphics.mapper@4.0.so",
+        "libhidlbase.so",
+        "liblog.so",
+        "android.hardware.graphics.common-V7-ndk.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/libgrallocutils.so",
+      "bytes": 417592,
+      "sha256": "7576ed0c25c8f205bad3f5e8f6364634484df45a17f6630cea0349f55917a99d",
+      "needed": [
+        "android.hardware.graphics.common-V7-ndk.so",
+        "liblog.so",
+        "libcutils.so",
+        "libutils.so",
+        "libgralloctypes.so",
+        "libhidlbase.so",
+        "android.hardware.graphics.common@1.2.so",
+        "android.hardware.graphics.mapper@2.0.so",
+        "android.hardware.graphics.mapper@2.1.so",
+        "android.hardware.graphics.mapper@3.0.so",
+        "android.hardware.graphics.mapper@4.0.so",
+        "libbinder_ndk.so",
+        "libgralloc.qti.so",
+        "android.hardware.graphics.allocator-V2-ndk.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/libhardware.so",
+      "bytes": 35664,
+      "sha256": "141c0e94466e28c6ccf12eee3075e35d1d55b6a76e0f129388e3cecd76bf800e",
+      "needed": [
+        "libcutils.so",
+        "liblog.so",
+        "libvndksupport.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/libhardware_legacy.so",
+      "bytes": 52320,
+      "sha256": "7cbcc53936bd7eb7b010a26987bf93a2edad28e8b489c8526012e03d90f4ddad",
+      "needed": [
+        "libaconfig_storage_read_api_cc.so",
+        "libbase.so",
+        "libbinder_ndk.so",
+        "libcutils.so",
+        "liblog.so",
+        "libutils.so",
+        "server_configurable_flags.so",
+        "android.system.suspend-V1-ndk.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/libhidlbase.so",
+      "bytes": 677984,
+      "sha256": "9ff28671a8abc83525ba080e3aa194f7bd68b57fa0f46db6006eeb6a3c5f9845",
+      "needed": [
+        "libbase.so",
+        "liblog.so",
+        "libutils.so",
+        "libcutils.so",
+        "libvndksupport.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/libhwbinder.so",
+      "bytes": 35336,
+      "sha256": "374c18d744b53053b2b68ece383cc2f0708b88b4685d43f9c01518b35809a9a1",
+      "needed": [
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/libion.so",
+      "bytes": 35336,
+      "sha256": "7743d4764af790e6bed5f09d0e24679062472eda5cc5496b0799ee0bead3d07d",
+      "needed": [
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/libjc_keymint-thales.so",
+      "bytes": 394392,
+      "sha256": "b4bd7bddeb44dc9bc853d458716d81b2f1cff18d5c42498b0d35c7bfe81ded89",
+      "needed": [
+        "android.hardware.security.keymint-V4-ndk.so",
+        "android.hardware.security.rkp-V3-ndk.so",
+        "android.hardware.security.secureclock-V1-ndk.so",
+        "android.hardware.security.sharedsecret-V1-ndk.so",
+        "lib_android_keymaster_keymint_utils_V4.so",
+        "libbase.so",
+        "libcppbor_external.so",
+        "libkeymaster_portable.so",
+        "libkeymaster_messages.so",
+        "libsoft_attestation_cert.so",
+        "liblog.so",
+        "libcrypto.so",
+        "libcutils.so",
+        "libjc_keymint_transport-thales.so",
+        "libbinder_ndk.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/libjc_keymint_transport-thales.so",
+      "bytes": 85560,
+      "sha256": "3e5731464aab625efda60f10b7a3c8aa4b12435c7622777e61bd93ed80c20e11",
+      "needed": [
+        "libbinder.so",
+        "libbase.so",
+        "liblog.so",
+        "libbinder_ndk.so",
+        "android.se.omapi-V1-ndk.so",
+        "libhardware.so",
+        "libcutils.so",
+        "libhardware_legacy.so",
+        "android.hardware.secure_element-V1-ndk.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/libjc_weaver_transport.so",
+      "bytes": 102400,
+      "sha256": "aa63e2f80b0a4beaef149603cc385f0952b6465ed49e35061d039b478ae920fe",
+      "needed": [
+        "android.hardware.secure_element-V1-ndk.so",
+        "android.se.omapi-V1-ndk.so",
+        "libbase.so",
+        "liblog.so",
+        "libcutils.so",
+        "libutils.so",
+        "libhardware.so",
+        "libhidlbase.so",
+        "libbinder_ndk.so",
+        "libbinder.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/libjson.so",
+      "bytes": 84712,
+      "sha256": "1fd1dba6551e6d50ae8681c778f2fc44180025df33c5a9676feb1f745bcdc478",
+      "needed": [
+        "libcutils.so",
+        "libutils.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/libjsoncpp.so",
+      "bytes": 217056,
+      "sha256": "c912637c755d749be2bf4d668c0ed2742a33bd2cadb0f8d67936f874d225edb7",
+      "needed": [
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/libkeymaster_messages.so",
+      "bytes": 151088,
+      "sha256": "6f25c951bbf658730677d81fc49e4e2b5fe0d521dd77204af6545038c54248bb",
+      "needed": [
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/libkeymaster_portable.so",
+      "bytes": 568912,
+      "sha256": "7cc9e481d78761cb4f81621a22e76edac535b761f17fa51a8332dc90878d3edc",
+      "needed": [
+        "libcrypto.so",
+        "libcppbor.so",
+        "libcppcose_rkp.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/libkeystore-engine-wifi-hidl.so",
+      "bytes": 69432,
+      "sha256": "5c36cacd3b6f97eb9fe1a9b077f0447d511b04936fc49556b1eaccffcce90ec8",
+      "needed": [
+        "android.system.keystore2-V1-ndk.so",
+        "libbase.so",
+        "libbinder_ndk.so",
+        "libcrypto.so",
+        "liblog.so",
+        "libcutils.so",
+        "libutils.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/libmapperutils.so",
+      "bytes": 52400,
+      "sha256": "26ed51b92246b11e14260ac59993567d7d64d2c914a73457f4564e11bad87c81",
+      "needed": [
+        "liblog.so",
+        "libcutils.so",
+        "libutils.so",
+        "libgralloctypes.so",
+        "libgrallocutils.so",
+        "libhidlbase.so",
+        "android.hardware.graphics.common@1.2.so",
+        "android.hardware.graphics.mapper@4.0.so",
+        "libbinder_ndk.so",
+        "libgralloc.qti.so",
+        "libutilscallstack.so",
+        "android.hardware.graphics.allocator-V2-ndk.so",
+        "libvndksupport.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/libminijail.so",
+      "bytes": 183056,
+      "sha256": "3eb4d66ba99b6a77b6a87964a3ed518cfef6cecfd32573eeec30f8c399559d38",
+      "needed": [
+        "libcap.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/libminkdescriptor.so",
+      "bytes": 85952,
+      "sha256": "04812bd59c9a7867c1dea71aa99cf2a5f8e9a295b6971871d2a57e09d647be9f",
+      "needed": [
+        "liblog.so",
+        "libutils.so",
+        "libqcbor.so",
+        "libfdwrapper_vendor.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/libmisight.so",
+      "bytes": 36560,
+      "sha256": "3121b9fbf1f76ab0f18526bc9e63a65aa6a8212f2f1efab90786cbbc15516479",
+      "needed": [
+        "liblog.so",
+        "libcutils.so",
+        "libutils.so",
+        "libjsoncpp.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/libnl.so",
+      "bytes": 286416,
+      "sha256": "5bd773f8dbd18b84f7b350b55d9e75f6a36c505cde7a2d6c600e5aec18ec686c",
+      "needed": [
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/libpng.so",
+      "bytes": 235376,
+      "sha256": "f88a98714dd04ddb6821d66deecec409bf12756649390c6fd534fa521ad11ed4",
+      "needed": [
+        "libz.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/libqcbor.so",
+      "bytes": 52168,
+      "sha256": "653b9f3b1244521cad3ad02a9c1a3485c109f3a8b012d94dc345fdea71f1efaf",
+      "needed": [
+        "liblog.so",
+        "libutils.so",
+        "libcutils.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/libqmi_cci.so",
+      "bytes": 102312,
+      "sha256": "9032d5861d4ed336d509624f462f863f2d66be7deb639c1386e43cc03a3d2806",
+      "needed": [
+        "libcutils.so",
+        "libutils.so",
+        "libqmi_encdec.so",
+        "liblog.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/libqmi_common_so.so",
+      "bytes": 51416,
+      "sha256": "ec2b2cc4f0bb06f179b53c3deec836c05796f536a3aef5def71f11e359751207",
+      "needed": [
+        "libcutils.so",
+        "libutils.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/libqmi_csi.so",
+      "bytes": 69224,
+      "sha256": "3670ffb2979b14635c4281d61de7e791f7b7a4db1ae49eed17d5a82a36a2adc4",
+      "needed": [
+        "libcutils.so",
+        "libutils.so",
+        "libqmi_encdec.so",
+        "liblog.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/libqmi_encdec.so",
+      "bytes": 52056,
+      "sha256": "b39dd4b139f45eea29fc125be7e484669a9de4ed6378d4568937f23a5768b589",
+      "needed": [
+        "libcutils.so",
+        "libutils.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/libsoft_attestation_cert.so",
+      "bytes": 51664,
+      "sha256": "168cb91a0c761c798b7eecb91ceae6ee7c7f911ffc3d5315015cbadb5b1cdc18",
+      "needed": [
+        "libkeymaster_portable.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/libssl.so",
+      "bytes": 621584,
+      "sha256": "145e60cd74908cb90766f40f3965908da222e6e134d86faf19ef6ce13119a104",
+      "needed": [
+        "libcrypto.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/libstagefright_foundation.so",
+      "bytes": 252960,
+      "sha256": "583ad16b92150e4e16939e41461eb827cbd252d0bb84364e28edeec516d0d4b2",
+      "needed": [
+        "libutils.so",
+        "libcutils.so",
+        "liblog.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/libteecli.so",
+      "bytes": 51648,
+      "sha256": "ec751f593e70cce86f6f544983f9db49651e82e513e2f63310335bad12c35dce",
+      "needed": [
+        "liblog.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/libtinyalsa.so",
+      "bytes": 68600,
+      "sha256": "5e59cccd9d6feeb645b46940c2101a1337e7d2caecfe7ef42b7b4b41af5563de",
+      "needed": [
+        "libc++.so",
+        "libc.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/libunwindstack.so",
+      "bytes": 721768,
+      "sha256": "bdf85ec3d1a706172dc51209aa954dd7f69576858383a554a4fd72e97312008b",
+      "needed": [
+        "libbase.so",
+        "liblog.so",
+        "liblzma.so",
+        "libz.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/libutils.so",
+      "bytes": 168872,
+      "sha256": "5fe396f52eb0b8c90a40dfdd3c4ce2cdc2aa8bcd78f84cc5adbf09efcf0bf3ff",
+      "needed": [
+        "libcutils.so",
+        "liblog.so",
+        "libvndksupport.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/libutilscallstack.so",
+      "bytes": 52216,
+      "sha256": "2115900df8440b677341524e211bd7d80199871531e08fceefa22c770a69ca3a",
+      "needed": [
+        "libcutils.so",
+        "liblog.so",
+        "libutils.so",
+        "libunwindstack.so",
+        "libvndksupport.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/libvmmem.so",
+      "bytes": 68928,
+      "sha256": "d0a63c1defd987192289e2e6d0e325a7ee0b34f4a420b7446f1bd66746c0daa8",
+      "needed": [
+        "liblog.so",
+        "libbase.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/libxml2.so",
+      "bytes": 1192312,
+      "sha256": "c11bc98fa9f901033bddc74c3b1794470babd2ce3911ebae2d4d513979ee17a5",
+      "needed": [
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/libz.so",
+      "bytes": 134456,
+      "sha256": "6baf7328bc3ca027a2b2296aa31ca61d8e570608e9e5e8e2137743032d72eb4f",
+      "needed": [
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/nfc_nci.st21nfc.st.so",
+      "bytes": 300456,
+      "sha256": "f8ca3146611b11f34fe7890ddd4ff993d32676ef3b206d1d8c29459d9f0afe86",
+      "needed": [
+        "libbase.so",
+        "libcutils.so",
+        "libhardware.so",
+        "libhardware_legacy.so",
+        "libhidlbase.so",
+        "liblog.so",
+        "libutils.so",
+        "libxml2.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/server_configurable_flags.so",
+      "bytes": 36392,
+      "sha256": "be24923a3f343f7e9a3607f88dca2b64b281b805c9255cc6a9e8d72c815b45a6",
+      "needed": [
+        "libbase.so",
+        "libcutils.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/vendor.hardware.vibratorCL.impl.so",
+      "bytes": 85448,
+      "sha256": "cfff5c3634c40d0657380602d368741539285178bafdf252be04bc01ffa7d7ef",
+      "needed": [
+        "android.hardware.vibrator-V2-ndk.so",
+        "libbinder_ndk.so",
+        "liblog.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/vendor.hardware.vibratorfeature.IVibratorExt-V1-ndk.so",
+      "bytes": 68944,
+      "sha256": "f265a093b796ad5c9ee18c3629a04243403986d5c8d10c59ae7116093ce6fb46",
+      "needed": [
+        "libbinder_ndk.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/vendor.qti.hardware.display.mapper@3.0.so",
+      "bytes": 153240,
+      "sha256": "a60a0381f2f3d023226b93e158883ab9d54ec88751b0503a0e50fe43283ac2d6",
+      "needed": [
+        "android.hardware.graphics.common@1.0.so",
+        "android.hardware.graphics.common@1.1.so",
+        "android.hardware.graphics.common@1.2.so",
+        "android.hardware.graphics.mapper@3.0.so",
+        "vendor.qti.hardware.display.mapperextensions@1.0.so",
+        "libhidlbase.so",
+        "liblog.so",
+        "libutils.so",
+        "libcutils.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/vendor.qti.hardware.display.mapper@4.0.so",
+      "bytes": 153560,
+      "sha256": "8e9aae8e17d94444f09ce80b2aa24045fbf95249f6d0fb22626962237e4be8ce",
+      "needed": [
+        "android.hardware.graphics.common@1.0.so",
+        "android.hardware.graphics.common@1.1.so",
+        "android.hardware.graphics.common@1.2.so",
+        "android.hardware.graphics.mapper@4.0.so",
+        "vendor.qti.hardware.display.mapperextensions@1.0.so",
+        "libhidlbase.so",
+        "liblog.so",
+        "libutils.so",
+        "libcutils.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/vendor.qti.hardware.display.mapperextensions@1.0.so",
+      "bytes": 187696,
+      "sha256": "1993fff47bf8e3b0292b556c614ea7c6cb36fb8f4d461bb78a122aea2e5c2534",
+      "needed": [
+        "libhidlbase.so",
+        "liblog.so",
+        "libutils.so",
+        "libcutils.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/vendor.qti.hardware.display.mapperextensions@1.1.so",
+      "bytes": 169832,
+      "sha256": "93de0b13628e0a800cd05b93cf449e89683c1838dabd2b0890379eec6ac9f8ea",
+      "needed": [
+        "vendor.qti.hardware.display.mapperextensions@1.0.so",
+        "libhidlbase.so",
+        "liblog.so",
+        "libutils.so",
+        "libcutils.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/vendor.qti.hardware.display.mapperextensions@1.2.so",
+      "bytes": 186432,
+      "sha256": "7982194d80e3469c2f3f8ccce5a9888995d812650e8badf6d096a6f3443c4ff6",
+      "needed": [
+        "vendor.qti.hardware.display.mapperextensions@1.0.so",
+        "vendor.qti.hardware.display.mapperextensions@1.1.so",
+        "libhidlbase.so",
+        "liblog.so",
+        "libutils.so",
+        "libcutils.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/vendor.qti.hardware.display.mapperextensions@1.3.so",
+      "bytes": 186456,
+      "sha256": "ea454957dcee66dc9bdc2951984d0dd3bcf0eac3c77beb8a5f7c091866ff658d",
+      "needed": [
+        "android.hardware.graphics.mapper@4.0.so",
+        "vendor.qti.hardware.display.mapperextensions@1.0.so",
+        "vendor.qti.hardware.display.mapperextensions@1.1.so",
+        "vendor.qti.hardware.display.mapperextensions@1.2.so",
+        "libhidlbase.so",
+        "liblog.so",
+        "libutils.so",
+        "libcutils.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/vendor.qti.hardware.dsp-V1-ndk.so",
+      "bytes": 85776,
+      "sha256": "33fdce0091fd9c319dadf899d20731893c7f177c44ebe80eb48080c90a54693d",
+      "needed": [
+        "libbinder_ndk.so",
+        "android.hardware.common-V2-ndk.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/vendor.qti.hardware.fingerprint-V1-ndk.so",
+      "bytes": 135192,
+      "sha256": "b857923080d0d2971791feac58e6b2825a4d5f88d29777f6eeec23d0136d6127",
+      "needed": [
+        "libbinder_ndk.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/vendor.qti.hardware.wifi.supplicant-V1-ndk.so",
+      "bytes": 85960,
+      "sha256": "6ff2ee9a6d186506d3954e7493548a082f47dd8be6cc61c64d9fc8b9ff47fd5e",
+      "needed": [
+        "libbinder_ndk.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/vendor.xiaomi.hardware.aidl.mtdservice-V1-ndk.so",
+      "bytes": 85552,
+      "sha256": "c2df59b4dcb10a837e6c2fe59326f7141b928c11dda7eb92e7221790c60db11c",
+      "needed": [
+        "libbinder_ndk.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/vendor.xiaomi.hardware.fingerprintextension-V1-ndk.so",
+      "bytes": 52448,
+      "sha256": "7bd30ffd5d384efca4566c05f5ea8cc4e2befa06586b5e63419dbb1710355890",
+      "needed": [
+        "libbinder_ndk.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/vendor.xiaomi.hardware.fx.tunnel-V1-ndk.so",
+      "bytes": 69008,
+      "sha256": "cdf423c6260c758d2712ad8a458bea013037d0cbdb905e586ecfb176ce4b90ef",
+      "needed": [
+        "libbinder_ndk.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/vendor.xiaomi.hardware.miauthsecretd-V1-ndk.so",
+      "bytes": 85664,
+      "sha256": "a24299408ae8794b56570c0a9e548d6a738c065ea063d97b2250fe4f1d415581",
+      "needed": [
+        "libbinder_ndk.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/vendor.xiaomi.hardware.wifi.supplicant-V1-ndk.so",
+      "bytes": 102128,
+      "sha256": "8929ac7ad2f1d3d867bc5c7439fed85202e503cc880a8d4588623dd4f2498a9f",
+      "needed": [
+        "libbinder_ndk.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "path": "vendor/art-abi/lib64/vendor.xiaomi.hw.touchfeature-V1-ndk.so",
+      "bytes": 85656,
+      "sha256": "d8b23ff2b5fd52bf61b258a51e787825fcda2a3c69e9c82c9e9c715a24945522",
+      "needed": [
+        "libbinder_ndk.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    }
+  ],
+  "lib64_shipped": true,
+  "runtime_verified": false
+}

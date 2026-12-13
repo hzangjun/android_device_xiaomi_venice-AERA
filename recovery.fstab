@@ -1,0 +1,32 @@
+# venice（Xiaomi 18 / M261DB / SM8950）recovery.fstab
+# 依据：原厂 vendor_boot 的 recovery 片段里 system/etc/recovery.fstab
+#       + 本机 /dev/block/by-name 实测列表
+# 与本机不同的一加项（my_* 系列）已删除，venice 多一个 mi_ext。
+
+system                                                  /system                ext4    ro,barrier=1,discard                                 wait,slotselect,logical,first_stage_mount
+system                                                  /system                erofs   ro                                                   wait,slotselect,logical,first_stage_mount
+system_ext                                              /system_ext            ext4    ro,barrier=1,discard                                 wait,slotselect,logical,first_stage_mount
+system_ext                                              /system_ext            erofs   ro                                                   wait,slotselect,logical,first_stage_mount
+product                                                 /product               ext4    ro,barrier=1,discard                                 wait,slotselect,logical,first_stage_mount
+product                                                 /product               erofs   ro                                                   wait,slotselect,logical,first_stage_mount
+vendor                                                  /vendor                ext4    ro,barrier=1,discard                                 wait,slotselect,logical,first_stage_mount
+vendor                                                  /vendor                erofs   ro                                                   wait,slotselect,logical,first_stage_mount
+odm                                                     /odm                   ext4    ro,barrier=1,discard                                 wait,slotselect,logical,first_stage_mount
+odm                                                     /odm                   erofs   ro                                                   wait,slotselect,logical,first_stage_mount
+vendor_dlkm                                             /vendor_dlkm           ext4    ro,barrier=1,discard                                 wait,slotselect,logical,first_stage_mount,nofail
+vendor_dlkm                                             /vendor_dlkm           erofs   ro                                                   wait,slotselect,logical,first_stage_mount,nofail
+system_dlkm                                             /system_dlkm           ext4    ro,barrier=1,discard                                 wait,slotselect,logical,first_stage_mount,nofail
+system_dlkm                                             /system_dlkm           erofs   ro                                                   wait,slotselect,logical,first_stage_mount,nofail
+mi_ext                                                  /mnt/vendor/mi_ext     ext4    ro,barrier=1,discard                                 wait,slotselect,logical,first_stage_mount,nofail
+mi_ext                                                  /mnt/vendor/mi_ext     erofs   ro                                                   wait,slotselect,logical,first_stage_mount,nofail
+/dev/block/by-name/metadata                             /metadata              ext4    noatime,nosuid,nodev,discard                         wait,check,formattable,first_stage_mount
+/dev/block/by-name/userdata                             /data                  f2fs    noatime,nosuid,nodev,discard,reserve_root=32768,resgid=1065,fsync_mode=nobarrier,inlinecrypt latemount,wait,check,formattable,fileencryption=ice,wrappedkey,keydirectory=/metadata/vold/metadata_encryption,quota,reservedsize=128M,sysfs_path=/sys/devices/platform/soc/1d84000.ufshc,checkpoint=fs
+/dev/block/by-name/boot                                 /boot                  emmc    defaults                                             wait,slotselect
+/dev/block/by-name/init_boot                            /init_boot             emmc    defaults                                             wait,slotselect
+/dev/block/by-name/vendor_boot                          /vendor_boot           emmc    defaults                                             wait,slotselect,backup=1,flashimg=1,display="Vendor Boot"
+/dev/block/by-name/dtbo                                 /dtbo                  emmc    defaults                                             wait,slotselect
+/dev/block/by-name/misc                                 /misc                  emmc    defaults                                             defaults
+/dev/block/by-name/rescue                               /cache                 ext4    nosuid,noatime,nodev,barrier=1                        wait
+/dev/block/by-name/mipatch                              /mipatch               erofs   ro                                                   wait,nofail
+/dev/block/by-name/persist                              /mnt/vendor/persist    ext4    ro,nosuid,nodev,noatime                               wait
+/dev/block/mmcblk1p1                                    /usb_otg               vfat    nosuid,nodev                                          defaults

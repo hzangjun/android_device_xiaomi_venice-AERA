@@ -1,0 +1,389 @@
+{
+  "version": 1,
+  "name": "venice",
+  "phases": {
+    "firmware": {
+      "partitions": [
+        {
+          "name": "modem",
+          "filesystems": [
+            "vfat"
+          ]
+        }
+      ],
+      "copies": [
+        {
+          "source": "modem",
+          "path": ".",
+          "to": "modem"
+        }
+      ],
+      "allowed_targets": [
+        "/firmware",
+        "/vendor/firmware_mnt"
+      ],
+      "bindings": [
+        {
+          "from": "modem",
+          "to": "/firmware"
+        },
+        {
+          "from": "modem",
+          "to": "/vendor/firmware_mnt"
+        }
+      ]
+    },
+    "post-decrypt": {
+      "ram_links": [
+        {
+          "prefix": "/vendor/firmware_mnt",
+          "phase": "firmware",
+          "path": "modem"
+        },
+        {
+          "prefix": "/firmware",
+          "phase": "firmware",
+          "path": "modem"
+        }
+      ],
+      "partitions": [
+        {
+          "name": "vendor",
+          "filesystems": [
+            "erofs",
+            "ext4"
+          ]
+        },
+        {
+          "name": "system",
+          "filesystems": [
+            "erofs",
+            "ext4"
+          ],
+          "content_roots": [
+            "system",
+            "."
+          ]
+        },
+        {
+          "name": "odm",
+          "filesystems": [
+            "erofs",
+            "ext4"
+          ]
+        },
+        {
+          "name": "dsp",
+          "filesystems": [
+            "ext4"
+          ]
+        }
+      ],
+      "copies": [
+        {
+          "source": "system",
+          "paths": [
+            "system/lib64/libbinder.so",
+            "lib64/libbinder.so"
+          ],
+          "to": "system/lib64/libbinder.so"
+        },
+        {
+          "source": "system",
+          "paths": [
+            "system/lib64/libbinder_ndk.so",
+            "lib64/libbinder_ndk.so"
+          ],
+          "to": "system/lib64/libbinder_ndk.so"
+        },
+        {
+          "source": "system",
+          "paths": [
+            "system/lib64/libc++.so",
+            "lib64/libc++.so"
+          ],
+          "to": "system/lib64/libc++.so"
+        },
+        {
+          "source": "vendor",
+          "path": "bin/hw/android.hardware.health-service.qti",
+          "to": "odm/bin/hw",
+          "optional": true
+        },
+        {
+          "source": "vendor",
+          "path": "etc/seccomp_policy/vendor.qti.hardware.dsp.policy",
+          "to": "vendor/etc/seccomp_policy/vendor.qti.hardware.dsp.policy"
+        },
+        {
+          "source": "vendor",
+          "path": "etc/acdbdata",
+          "to": "vendor/etc/acdbdata",
+          "optional": true
+        },
+        {
+          "source": "vendor",
+          "path": "etc/audio",
+          "to": "vendor/etc/audio"
+        },
+        {
+          "source": "vendor",
+          "path": "etc/card-defs.xml",
+          "to": "vendor/etc/card-defs.xml",
+          "optional": true
+        },
+        {
+          "source": "vendor",
+          "path": "etc/mem_logger_config.xml",
+          "to": "vendor/etc/mem_logger_config.xml",
+          "optional": true
+        },
+        {
+          "source": "odm",
+          "path": "etc/acdbdata",
+          "to": "odm/etc/acdbdata"
+        },
+        {
+          "source": "odm",
+          "path": "etc/mixer_paths.xml",
+          "to": "odm/etc/mixer_paths.xml"
+        },
+        {
+          "source": "odm",
+          "path": "etc/resourcemanager.xml",
+          "to": "odm/etc/resourcemanager.xml"
+        },
+        {
+          "source": "odm",
+          "path": "etc/usecaseKvManager.xml",
+          "to": "odm/etc/usecaseKvManager.xml"
+        },
+        {
+          "source": "odm",
+          "path": "lib/rfsa/adsp",
+          "to": "odm/lib/rfsa/adsp"
+        },
+        {
+          "source": "odm",
+          "path": "firmware/tfa98xx.cnt",
+          "to": "odm/firmware/tfa98xx.cnt"
+        },
+        {
+          "source": "odm",
+          "path": "firmware/fastchg",
+          "to": "odm/firmware/fastchg",
+          "optional": true
+        },
+        {
+          "source": "dsp",
+          "path": ".",
+          "to": "dsp"
+        }
+      ],
+      "elf_roots": [
+        {
+          "source": "vendor",
+          "path": "lib64/libagmipcservice.so"
+        },
+        {
+          "source": "vendor",
+          "path": "lib64/libpalipcservice.so"
+        },
+        {
+          "provided": "/vendor/art-abi/bin/charger"
+        },
+        {
+          "provided": "/vendor/art-abi/bin/charger"
+        },
+        {
+          "provided": "/vendor/art-abi/bin/pd-mapper"
+        },
+        {
+          "provided": "/vendor/art-abi/bin/dspservice"
+        },
+        {
+          "provided": "/vendor/art-abi/bin/audioadsprpcd"
+        },
+        {
+          "source": "vendor",
+          "path": "lib64/libar-pal.so"
+        },
+        {
+          "source": "vendor",
+          "path": "lib64/libagmmixer.so"
+        },
+        {
+          "source": "vendor",
+          "path": "lib64/libagm_mixer_plugin.so"
+        },
+        {
+          "source": "vendor",
+          "path": "lib64/libagm_pcm_plugin.so"
+        },
+        {
+          "source": "vendor",
+          "path": "lib64/libstream_pcm.so"
+        },
+        {
+          "source": "vendor",
+          "path": "lib64/libsession_pcm.so"
+        },
+        {
+          "source": "vendor",
+          "path": "lib64/libsession_pcm_config.so"
+        },
+        {
+          "source": "vendor",
+          "path": "lib64/libdev_handset.so"
+        },
+        {
+          "source": "vendor",
+          "path": "lib64/libtinycompress_module_agm.so"
+        },
+        {
+          "source": "vendor",
+          "path": "lib64/libadsp_default_listener.so"
+        }
+      ],
+      "library_search": [
+        {
+          "provided": "/vendor/art-abi/lib64"
+        },
+        {
+          "snapshot": "system/lib64"
+        },
+        {
+          "source": "vendor",
+          "path": "lib64"
+        },
+        {
+          "source": "odm",
+          "path": "lib64"
+        },
+        {
+          "provided": "/vendor/lib64"
+        },
+        {
+          "provided": "/system/lib64"
+        }
+      ],
+      "private_mounts": [
+        "/odm"
+      ],
+      "allowed_targets": [
+        "/vendor/aera-stock-lib64",
+        "/vendor/aera-stock-odm-lib64",
+        "/vendor/aera-audio-abi",
+        "/vendor/etc",
+        "/vendor/lib/rfsa/adsp",
+        "/vendor/dsp",
+        "/odm/firmware",
+        "/odm/etc/acdbdata",
+        "/odm/etc/mixer_paths.xml",
+        "/odm/etc/resourcemanager.xml",
+        "/odm/etc/usecaseKvManager.xml"
+      ],
+      "bindings": [
+        {
+          "from": "vendor/lib64",
+          "to": "/vendor/aera-stock-lib64"
+        },
+        {
+          "from": "odm/lib64",
+          "to": "/vendor/aera-stock-odm-lib64"
+        },
+        {
+          "from": "system/lib64/libbinder.so",
+          "to": "/vendor/aera-audio-abi/libbinder.so"
+        },
+        {
+          "from": "system/lib64/libbinder_ndk.so",
+          "to": "/vendor/aera-audio-abi/libbinder_ndk.so"
+        },
+        {
+          "from": "system/lib64/libc++.so",
+          "to": "/vendor/aera-audio-abi/libc++.so"
+        },
+        {
+          "from": "vendor/etc/seccomp_policy/vendor.qti.hardware.dsp.policy",
+          "to": "/vendor/etc/seccomp_policy/vendor.qti.hardware.dsp.policy"
+        },
+        {
+          "from": "vendor/etc/acdbdata",
+          "to": "/vendor/etc/acdbdata",
+          "optional": true
+        },
+        {
+          "from": "vendor/etc/audio",
+          "to": "/vendor/etc/audio"
+        },
+        {
+          "from": "odm/etc/acdbdata",
+          "to": "/odm/etc/acdbdata"
+        },
+        {
+          "from": "odm/etc/mixer_paths.xml",
+          "to": "/vendor/etc/mixer_paths_art_mtp.xml"
+        },
+        {
+          "from": "odm/etc/resourcemanager.xml",
+          "to": "/vendor/etc/resourcemanager_art_mtp.xml"
+        },
+        {
+          "from": "odm/etc/usecaseKvManager.xml",
+          "to": "/vendor/etc/usecaseKvManager.xml"
+        },
+        {
+          "from": "odm/etc/mixer_paths.xml",
+          "to": "/odm/etc/mixer_paths.xml"
+        },
+        {
+          "from": "odm/etc/resourcemanager.xml",
+          "to": "/odm/etc/resourcemanager.xml"
+        },
+        {
+          "from": "odm/etc/usecaseKvManager.xml",
+          "to": "/odm/etc/usecaseKvManager.xml"
+        },
+        {
+          "from": "vendor/etc/audio/sku_*/plugin_manager.xml",
+          "to": "/vendor/etc/plugin_manager.xml",
+          "optional": true
+        },
+        {
+          "from": "vendor/etc/card-defs.xml",
+          "to": "/vendor/etc/card-defs.xml",
+          "optional": true
+        },
+        {
+          "from": "vendor/etc/mem_logger_config.xml",
+          "to": "/vendor/etc/mem_logger_config.xml",
+          "optional": true
+        },
+        {
+          "from": "odm/lib/rfsa/adsp",
+          "to": "/vendor/lib/rfsa/adsp"
+        },
+        {
+          "from": "odm/firmware/tfa98xx.cnt",
+          "to": "/odm/firmware/tfa98xx.cnt"
+        },
+        {
+          "from": "odm/firmware/fastchg",
+          "to": "/odm/firmware/fastchg",
+          "optional": true
+        },
+        {
+          "from": "odm/firmware/uff_*",
+          "to": "/odm/firmware",
+          "contents": true,
+          "optional": true
+        },
+        {
+          "from": "dsp",
+          "to": "/vendor/dsp"
+        }
+      ]
+    }
+  }
+}

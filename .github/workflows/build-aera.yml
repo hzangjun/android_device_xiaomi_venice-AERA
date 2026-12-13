@@ -1,0 +1,351 @@
+name: Build AERA Recovery venice
+
+on:
+  push:
+    branches:
+      - aera-venice-17.0
+    paths-ignore:
+      - ".github/workflows/**"
+      - "tools/patch_aera_integrations.py"
+      - "tools/prepare_aera_gitee_recovery_assets.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: aera-recovery-build-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    env:
+      AERA_ROOT: /home/runner/android/AERA_16.0
+      AERA_OUT: /home/runner/android/AERA_16.0/out
+      GH_TOKEN: ${{ github.token }}
+      GITEE_REPOSITORY: YOURNAME/android_device_xiaomi_venice-AERA
+      AERA_PLUGIN_GITHUB_REPOSITORY: cvhhji/android_device_oneplus_infiniti-AERA
+      AERA_PLUGIN_GITEE_REPOSITORY: zaomi/android_device_oneplus_infiniti-AERA
+      CCACHE_EXEC: /usr/bin/ccache
+      USE_CCACHE: "1"
+      GOGC: "50"
+
+    steps:
+      - name: Check out venice device tree
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Check vendor boot preservation and installer tooling
+        run: |
+          python3 -B -m unittest discover -s tools/tests -v
+
+      - name: Free runner disk space
+        run: |
+          bash "$GITHUB_WORKSPACE/tools/prepare_runner_space.sh"
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            bc bison build-essential ccache curl flex g++-multilib gcc-multilib libjsoncpp-dev \
+            git git-lfs gnupg gperf imagemagick lib32ncurses-dev lib32readline-dev \
+            lib32z1-dev libelf-dev libgl1-mesa-dev libncurses-dev libssl-dev \
+            libxml2 libxml2-utils lz4 lzop openjdk-17-jdk pngcrush python3 \
+            python3-cryptography python3-requests python-is-python3 rsync schedtool squashfs-tools \
+            unzip xsltproc zip zlib1g-dev
+
+      - name: Build the pinned packaging XZ encoder
+        run: bash tools/prepare_art_xz.sh
+
+      - name: Verify UI CPU interaction and GPU file guards
+        run: |
+          set -euo pipefail
+          g++ -std=c++17 -O2 -Wall -Wextra -Werror tests/ui_interaction_policy.cpp -o "$RUNNER_TEMP/ui-interaction-policy"
+          "$RUNNER_TEMP/ui-interaction-policy"
+          g++ -std=c++17 -O2 -Wall -Wextra -Werror tests/test_gpu_present_fence.cpp -o "$RUNNER_TEMP/gpu-present-fence-test"
+          "$RUNNER_TEMP/gpu-present-fence-test"
+          g++ -std=c++17 -O1 -g -Wall -Wextra -Werror -fsanitize=address,undefined tests/test_browser_gpu_verify.cpp -lcrypto -o "$RUNNER_TEMP/gpu-file-check"
+          sudo "$RUNNER_TEMP/gpu-file-check"
+
+      - name: Verify deferred vendor ramdisk compression integration
+        run: python3 -B -m unittest discover -s tools/tests -p test_art_build_integration.py -v
+
+      - name: Verify art WLAN MAC QMI byte order
+        run: |
+          cc -D_GNU_SOURCE -Wall -Wextra -Werror -Wno-unused-function \
+            -Wno-sign-compare -Iwifi/qrtr/include wifi/tests/mac_test.c \
+            wifi/qrtr/lib/qmi.c wifi/qrtr/lib/qrtr.c wifi/qrtr/lib/logging.c \
+            -o "$RUNNER_TEMP/aera-art-mac-test"
+          "$RUNNER_TEMP/aera-art-mac-test"
+
+      - name: Restore Android compiler cache
+        id: ccache-restore
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/aera-ccache
+          key: aera-ccache-v1-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            aera-ccache-v1-${{ runner.os }}-
+
+      - name: Configure Android compiler cache
+        run: |
+          export CCACHE_DIR="$RUNNER_TEMP/aera-ccache"
+          echo "CCACHE_DIR=$CCACHE_DIR" >> "$GITHUB_ENV"
+          mkdir -p "$CCACHE_DIR"
+          ccache --version
+          ccache -M 4G
+          ccache --show-stats
+
+      - name: Install repo and sync AERA Android 16 sources
+        run: |
+          mkdir -p "$HOME/bin" "$(dirname "$AERA_ROOT")"
+          curl -fsSL https://storage.googleapis.com/git-repo-downloads/repo -o "$HOME/bin/repo"
+          chmod a+x "$HOME/bin/repo"
+          echo "$HOME/bin" >> "$GITHUB_PATH"
+          mkdir -p "$AERA_ROOT"
+          cd "$AERA_ROOT"
+          "$HOME/bin/repo" init --depth=1 \
+            -u https://github.com/AERA-Recovery/android_manifest.git \
+            -b aabd43b2478f3e6dcd0330e7cd5839746c0bf9a7
+
+          mkdir -p .repo/local_manifests
+          cp "$GITHUB_WORKSPACE/tools/aera-upstream-lock.xml" \
+            .repo/local_manifests/art-upstream-lock.xml
+
+          while IFS= read -r -d '' manifest_file; do
+            sed -i 's#ssh://git@github.com/AERA-Recovery#https://github.com/AERA-Recovery#g' "$manifest_file"
+          done < <(find .repo/manifests -type f -name '*.xml' -print0)
+          if grep -Rqs 'ssh://git@github.com/AERA-Recovery' .repo/manifests; then
+            echo "AERA SSH remotes remain in the manifest checkout" >&2
+            exit 1
+          fi
+
+          sed -i '\#<remove-project path="external/curl"#d' .repo/manifests/remove-minimal.xml
+
+          "$HOME/bin/repo" sync -c --force-sync --no-clone-bundle --no-tags -j"$(nproc)"
+          python3 - "$AERA_ROOT" "$GITHUB_WORKSPACE/tools/aera-upstream-lock.xml" <<'PY'
+          from pathlib import Path
+          import subprocess
+          import sys
+          import xml.etree.ElementTree as ET
+          root = Path(sys.argv[1])
+          for project in ET.parse(sys.argv[2]).getroot().findall("extend-project"):
+              actual = subprocess.check_output([
+                  "git", "-C", str(root / project.attrib["path"]), "rev-parse", "HEAD"
+              ], text=True).strip()
+              if actual != project.attrib["revision"]:
+                  raise SystemExit("Upstream source revision mismatch: " + project.attrib["path"])
+              print(actual, project.attrib["path"], flush=True)
+          PY
+          "$HOME/bin/repo" manifest -r -o "$RUNNER_TEMP/aera-resolved-manifest.xml"
+          df -h "$AERA_ROOT"
+
+      - name: Save exact upstream source revisions
+        uses: actions/upload-artifact@v7
+        with:
+          name: AERA-upstream-${{ github.sha }}
+          path: ${{ runner.temp }}/aera-resolved-manifest.xml
+          retention-days: 14
+
+      - name: Overlay Xiaomi 18 venice device tree
+        run: |
+          device_tree="$AERA_ROOT/device/xiaomi/venice"
+          mkdir -p "$device_tree"
+          rsync -a --exclude='.git/' --exclude='.github/' \
+            --exclude='vendor/aera-plugins/' \
+            "$GITHUB_WORKSPACE/" "$device_tree/"
+          # venice 不需要 prepare_art_hardware.py：AERA 的厂商 HAL 全部从设备分区现场读取，
+          # 一加的 art-hardware 归档已删除。改为校验本机镜像组件是否存在。
+          test -f "$device_tree/AndroidProducts.mk"
+          test -s "$device_tree/prebuilt/vendor_boot/vbmeta.bin" || \
+            { echo "缺 prebuilt/vendor_boot：先跑 tools/venice-collect.sh --dump" >&2; exit 1; }
+          test -s "$device_tree/prebuilt/vendor_boot/venice.dtb" || \
+            { echo "缺 venice.dtb：用 tools/venice_vendor_boot.py extract 生成" >&2; exit 1; }
+          test -s "$device_tree/tools/venice_vendor_boot.py"
+          grep -Fq 'twrp_venice-eng' "$device_tree/AndroidProducts.mk"
+          # venice 的 OEM HAL 归档（tools/venice-pull-hal.sh 生成）：有就解出来，没有就跳过
+          if [ -s "$device_tree/prebuilt/venice-hardware.tar" ]; then
+            python3 "$GITHUB_WORKSPACE/tools/prepare_venice_hardware.py" "$device_tree"
+          else
+            echo "警告：没有 prebuilt/venice-hardware.tar，恢复里将缺少 OEM HAL（触摸驱动直报仍可用）" >&2
+          fi
+
+      - name: Set Simplified Chinese, Beijing time, and 24-hour defaults
+        run: |
+          python3 "$GITHUB_WORKSPACE/tools/patch_art_core.py" "$AERA_ROOT"
+          python3 "$GITHUB_WORKSPACE/tools/patch_aera_defaults.py" \
+            "$AERA_ROOT/bootable/recovery"
+          python3 "$GITHUB_WORKSPACE/tools/patch_aera_time.py" \
+            "$AERA_ROOT/bootable/recovery"
+
+      - name: Use this repository for OTA and signed plugin downloads
+        run: |
+          python3 "$GITHUB_WORKSPACE/tools/patch_aera_resolver.py" "$AERA_ROOT"
+          python3 "$GITHUB_WORKSPACE/tools/patch_aera_integrations.py" \
+            "$AERA_ROOT" "$GITHUB_REPOSITORY" "$GITEE_REPOSITORY"
+          python3 "$GITHUB_WORKSPACE/tools/patch_aera_https.py" "$AERA_ROOT"
+          python3 "$GITHUB_WORKSPACE/tools/patch_aera_fontsource_https.py" "$AERA_ROOT"
+          python3 "$GITHUB_WORKSPACE/tools/patch_aera_browser_fonts.py" "$AERA_ROOT"
+          python3 "$GITHUB_WORKSPACE/tools/patch_aera_network_fallback.py" "$AERA_ROOT"
+          python3 "$GITHUB_WORKSPACE/tools/patch_aera_rpc_channels.py" "$AERA_ROOT"
+          python3 "$GITHUB_WORKSPACE/tools/patch_aera_radio_modes.py" "$AERA_ROOT"
+          python3 "$GITHUB_WORKSPACE/tools/patch_art_ota.py" "$AERA_ROOT"
+          python3 "$GITHUB_WORKSPACE/tools/patch_aera_chinese.py" "$AERA_ROOT"
+
+      - name: Verify authenticated current-slot vendor boot repacking
+        run: |
+          set -euo pipefail
+          g++ -std=c++17 -O1 -g -Wall -Wextra -Werror -fsanitize=address,undefined \
+            vendor_boot_update/test_slot.cpp -o "$RUNNER_TEMP/art-slot-test"
+          "$RUNNER_TEMP/art-slot-test"
+          g++ -std=c++17 -O1 -g -Wall -Wextra -Werror -fsanitize=address,undefined \
+            vendor_boot_update/main.cpp $(pkg-config --cflags --libs jsoncpp openssl) \
+            -o "$RUNNER_TEMP/aera-vendorboot-update-test"
+          ASAN_OPTIONS=quarantine_size_mb=16 python3 -B tools/tests/check_art_native_ota.py \
+            "$RUNNER_TEMP/aera-vendorboot-update-test" "$AERA_ROOT/vendor/recovery/signature" "$RUNNER_TEMP/native-ota-tests.json"
+
+      - name: Verify modem firmware short-file reads
+        run: |
+          set -euo pipefail
+          qrtr="$AERA_ROOT/external/aera_qrtr"
+          tftp="$AERA_ROOT/external/aera_tqftpserv"
+          gcc -D_GNU_SOURCE -O1 -g -fsanitize=address,undefined \
+            -ffunction-sections -fdata-sections -Wl,--gc-sections \
+            -I"$tftp" -I"$qrtr/include" \
+            tests/test_tftp_payload.c mobile_data/translate-safe.c \
+            "$qrtr/lib/qrtr.c" "$qrtr/lib/qmi.c" "$qrtr/lib/logging.c" \
+            -o "$RUNNER_TEMP/art-tftp-payload-test"
+          "$RUNNER_TEMP/art-tftp-payload-test"
+
+      - name: Add temporary swap space for Soong
+        run: |
+          sudo fallocate -l 12G /swapfile-extra
+          sudo chmod 600 /swapfile-extra
+          sudo mkswap /swapfile-extra
+          sudo swapon /swapfile-extra
+          free -h
+          swapon --show
+          df -h "$AERA_ROOT"
+
+      - name: Generate the venice Soong and Ninja build graph
+        timeout-minutes: 50
+        run: bash tools/run_art_build.sh graph
+
+      - name: Build AERA recovery image and installer ZIP
+        timeout-minutes: 155
+        run: |
+          ccache --zero-stats
+          bash tools/run_art_build.sh native
+
+      - name: Retain build diagnostics
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: AERA-build-diagnostics-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/aera-build-diagnostics/
+            ${{ env.AERA_OUT }}/soong/soong.log
+            ${{ env.AERA_OUT }}/soong/soong_build_metrics.pb
+            ${{ env.AERA_OUT }}/soong/soong_metrics
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Retain the native venice build before final assembly
+        uses: actions/upload-artifact@v7
+        with:
+          name: AERA-native-venice-${{ github.sha }}
+          path: |
+            ${{ env.AERA_OUT }}/target/product/venice/vendor_boot.img
+            ${{ env.AERA_OUT }}/target/product/venice/AERA-*-venice.zip
+            ${{ env.AERA_OUT }}/target/product/venice/recovery/root/prop.default
+            ${{ env.AERA_OUT }}/target/product/venice/recovery/root/system/bin/aera-vendorboot-update
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+
+      - name: Report compiler cache statistics
+        if: always()
+        run: ccache --show-stats || true
+
+      - name: Save Android compiler cache
+        if: always() && steps.ccache-restore.outcome == 'success' && steps.ccache-restore.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        continue-on-error: true
+        with:
+          path: ${{ runner.temp }}/aera-ccache
+          key: aera-ccache-v1-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Remove temporary swap space
+        if: success()
+        run: |
+          sudo swapoff /swapfile-extra
+          sudo rm /swapfile-extra
+
+      - name: Assemble and verify the venice vendor boot image
+        id: package
+        run: |
+          set -euo pipefail
+          product_dir="$AERA_OUT/target/product/venice"
+          release_dir="$RUNNER_TEMP/aera-venice-release"
+          mkdir -p "$release_dir"
+          image_name="AERA-venice-venice-17.0-vendor_boot.img"
+          zip_name="AERA-venice-venice-17.0-recovery.zip"
+          python3 "$GITHUB_WORKSPACE/tools/venice_vendor_boot.py" pack \
+            --components "$GITHUB_WORKSPACE/prebuilt/vendor_boot" \
+            --built-vendor-boot "$product_dir/vendor_boot.img" \
+            --output "$release_dir/$image_name" \
+            --report "$release_dir/vendor-boot-verification.json"
+          cp "$product_dir/recovery/root/prop.default" "$release_dir/recovery-build.properties"
+          python3 "$GITHUB_WORKSPACE/tools/prepare_art_ota.py" "$release_dir" "$AERA_ROOT/vendor/recovery/signature"
+          source_zips=("$product_dir"/AERA-*-venice.zip)
+          test "${#source_zips[@]}" -eq 1
+          test -f "${source_zips[0]}"
+          package_dir="$RUNNER_TEMP/aera-venice-installer"
+          mkdir -p "$package_dir"
+          unzip -q "${source_zips[0]}" -d "$package_dir"
+          rm -f "$package_dir/recovery.img" "$package_dir/vendor_ramdisk_recovery.cpio"
+          cp "$release_dir/recovery.cpio" "$release_dir/recovery.cpio.sig" "$package_dir/"
+          cp "$product_dir/recovery/root/system/bin/aera-vendorboot-update" "$package_dir/META-INF/com/google/android/aera-vendorboot-update"
+          chmod 0755 "$package_dir/META-INF/com/google/android/aera-vendorboot-update"
+          python3 "$GITHUB_WORKSPACE/tools/patch_art_installer.py" "$package_dir"
+          (
+            cd "$package_dir"
+            zip -X -q -r "$release_dir/$zip_name" .
+          )
+          signer_script=$(find "$AERA_ROOT/vendor/recovery" -type f -path '*/signature/sign_zip.sh' -print -quit)
+          test -n "$signer_script"
+          bash "$signer_script" -z "$release_dir/$zip_name"
+          cp "$RUNNER_TEMP/aera-resolved-manifest.xml" "$release_dir/"
+          printf '%s\n' "$GITHUB_SHA" > "$release_dir/SOURCE_COMMIT"
+          cp "$product_dir/recovery/root/prop.default" "$release_dir/recovery-build.properties"
+          (
+            cd "$release_dir"
+            sha256sum "$image_name" "$zip_name" recovery.cpio recovery.cpio.sig > SHA256SUMS
+          )
+          echo "RELEASE_DIR=$release_dir" >> "$GITHUB_ENV"
+
+      - name: Save the venice recovery image and signed installer
+        if: always() && steps.package.outcome == 'success'
+        uses: actions/upload-artifact@v7
+        with:
+          name: AERA-venice-17.0-${{ github.sha }}
+          path: ${{ runner.temp }}/aera-venice-release/
+          retention-days: 14
+          compression-level: 0
+
+      # 发布到更新目录 / Gitee 镜像：失败不影响上面已经上传的产物
+      - name: Publish update catalog and Gitee mirror
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          release_dir="$RELEASE_DIR"
+          release_tag="AERA-17.0-${GITHUB_RUN_NUMBER}-${GITHUB_SHA:0:8}"
+          python3 "$GITHUB_WORKSPACE/tools/prepare_aera_catalog.py" \
+            "$release_dir" venice "$GITHUB_REPOSITORY" "$GITEE_REPOSITORY" \
+            "$release_tag" "$GITHUB_WORKSPACE/RELEASE_NOTES.md"
+          python3 "$GITHUB_WORKSPACE/tools/prepare_aera_gitee_recovery_assets.py" \
+            "$release_dir" "$RUNNER_TEMP/aera-venice-mirror-assets" "$GITEE_REPOSITORY" \
+            "$GITHUB_REPOSITORY" "$release_tag" venice

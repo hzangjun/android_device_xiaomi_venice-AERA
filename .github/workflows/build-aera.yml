@@ -152,6 +152,18 @@ jobs:
           path: ${{ runner.temp }}/aera-resolved-manifest.xml
           retention-days: 14
 
+      - name: Drop synced git objects to free space
+        run: |
+          set -euo pipefail
+          cd "$AERA_ROOT"
+          du -sh .repo 2>/dev/null || true
+          # manifest 已在上一歩存成 artifact；构建不需要 .repo 里的 git 对象。
+          rm -rf .repo/project-objects .repo/projects .repo/.repo/project-objects 2>/dev/null || true
+          # 每个 project 里的 .git 是指向 .repo/projects 的符号链接，一并清掉避免 git 报错
+          find "$AERA_ROOT" -path "$AERA_ROOT/.repo" -prune -o -name .git -maxdepth 3 -exec rm -rf {} + 2>/dev/null || true
+          df -h "$AERA_ROOT"
+          free -h
+
       - name: Overlay Xiaomi 18 venice device tree
         run: |
           device_tree="$AERA_ROOT/device/xiaomi/venice"
@@ -224,7 +236,7 @@ jobs:
 
       - name: Add temporary swap space for Soong
         run: |
-          sudo fallocate -l 12G /swapfile-extra
+          sudo fallocate -l 6G /swapfile-extra
           sudo chmod 600 /swapfile-extra
           sudo mkswap /swapfile-extra
           sudo swapon /swapfile-extra

@@ -117,7 +117,10 @@ def main():
             ("prepare_aera_catalog.py", [release, "venice", "hzangjun/android_device_xiaomi_venice-AERA", "hzangjun/android_device_xiaomi_venice-AERA", "AERA-test", repo / "RELEASE_NOTES.md"]),
             ("prepare_aera_gitee_recovery_assets.py", [release, root / "mirror", "hzangjun/android_device_xiaomi_venice-AERA", "hzangjun/android_device_xiaomi_venice-AERA", "AERA-test", "venice"]),
         ]:
-            subprocess.run([sys.executable, "-B", str(repo / "tools" / script), *map(str, parameters)], check=True, capture_output=True)
+            done = subprocess.run([sys.executable, "-B", str(repo / "tools" / script), *map(str, parameters)],
+                                  capture_output=True, text=True)
+            if done.returncode != 0:
+                raise SystemExit(f"{script} failed:\n{done.stdout}\n{done.stderr}")
         run("published payload signature contract", ["--verify", release / "recovery.cpio", release / "recovery.cpio.sig", "1796500000"], True)
         entry = json.loads((release / "catalog.json").read_text())["devices"]["venice"]
         assert entry["filename"] == "recovery.cpio" and entry["target_partition"] == "vendor_boot"

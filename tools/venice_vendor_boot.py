@@ -11,7 +11,7 @@ DEVICE = "venice"
 DTB_NAME = "venice.dtb"
 
 
-PARTITION_SIZE = 0          # 0 = 以镜像实际长度为准（venice 分区尺寸待实测）
+PARTITION_SIZE = 134217728   # 实测：vendor_boot_b = 128 MiB
 
 
 def align(value, page):

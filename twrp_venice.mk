@@ -34,6 +34,11 @@ BUILD_FINGERPRINT := Xiaomi/venice/venice:17/OS4.0.6.0.XEQCNXM/OS4.0.6.0:user/re
 
 PRODUCT_BUILD_BOOT_IMAGE := false
 PRODUCT_BUILD_INIT_BOOT_IMAGE := false
+# venice 的 super 里有 mi_ext / mi_product，AOSP fsgen 的 super 镜像只认
+# system/system_ext/product/vendor/odm/odm_dlkm/vendor_dlkm/system_dlkm，
+# 会报 "partition mi_ext is not a super image supported partition"。
+# 恢复构建不需要 super 镜像，直接关掉。
+PRODUCT_BUILD_SUPER_PARTITION := false
 
 
 AERA_STATUS_ICONS_ALIGN := center

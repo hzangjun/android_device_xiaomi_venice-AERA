@@ -233,11 +233,11 @@ jobs:
           df -h "$AERA_ROOT"
 
       - name: Generate the venice Soong and Ninja build graph
-        timeout-minutes: 50
+        timeout-minutes: 100
         run: bash tools/run_art_build.sh graph
 
       - name: Build AERA recovery image and installer ZIP
-        timeout-minutes: 155
+        timeout-minutes: 170
         run: |
           ccache --zero-stats
           bash tools/run_art_build.sh native

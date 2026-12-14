@@ -6,8 +6,8 @@ phase=${1:?Missing build phase}
 # native 阶段是真正编译：venice 首次构建 ccache 是冷的，-j1 在 155 分钟内跑不完，
 # 给 3 路并发（runner 4 vCPU + 12G swap，再多容易 OOM 被杀）。
 case "$phase" in
-    graph) duration=45m; jobs=1; targets=(--skip-ninja adbd curl bootctl vendorbootimage) ;;
-    native) duration=150m; jobs=${AERA_BUILD_JOBS:-3}; targets=(adbd curl bootctl vendorbootimage) ;;
+    graph) duration=90m; jobs=1; targets=(--skip-ninja adbd curl bootctl vendorbootimage) ;;
+    native) duration=160m; jobs=${AERA_BUILD_JOBS:-3}; targets=(adbd curl bootctl vendorbootimage) ;;
     *) exit 2 ;;
 esac
 diagnostics="$RUNNER_TEMP/aera-build-diagnostics"
